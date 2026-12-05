@@ -1,0 +1,936 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-12-05",
+  "reporting_info": {
+    "india_helpline": "1930",
+    "portal_url": "https://cybercrime.gov.in",
+    "chakshu_portal": "https://sancharsaathi.gov.in/sfc/",
+    "localized": {
+      "en": "If you suspect financial fraud or have lost money in India, call the National Cyber Crime Helpline 1930 immediately and file a complaint at cybercrime.gov.in. Report suspicious calls or SMS on Sanchar Saathi Chakshu.",
+      "kn": "ಭಾರತದಲ್ಲಿ ಆರ್ಥಿಕ ವಂಚನೆ ನಡೆದಿದೆ ಅಥವಾ ಹಣ ಕಳೆದುಕೊಂಡಿದ್ದೀರಿ ಎಂದು ಅನುಮಾನಿಸಿದರೆ, ತಕ್ಷಣ ರಾಷ್ಟ್ರೀಯ ಸೈಬರ್ ಅಪರಾಧ ಸಹಾಯವಾಣಿ 1930 ಗೆ ಕರೆ ಮಾಡಿ ಮತ್ತು cybercrime.gov.in ನಲ್ಲಿ ದೂರು ದಾಖಲಿಸಿ.",
+      "hi": "यदि आपको भारत में किसी वित्तीय धोखाधड़ी का संदेह है या पैसा चला गया है, तो तुरंत राष्ट्रीय साइबर अपराध हेल्पलाइन 1930 पर कॉल करें और cybercrime.gov.in पर शिकायत दर्ज करें।"
+    }
+  },
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "native_name": "English",
+      "speech_lang": "en-IN",
+      "tts_supported": true
+    },
+    {
+      "code": "kn",
+      "name": "Kannada",
+      "native_name": "ಕನ್ನಡ",
+      "speech_lang": "kn-IN",
+      "tts_supported": true
+    },
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "native_name": "हिन्दी",
+      "speech_lang": "hi-IN",
+      "tts_supported": true
+    }
+  ],
+  "fraud_categories": {
+    "banking_fraud": {
+      "labels": {
+        "en": "Banking Fraud",
+        "kn": "ಬ್ಯಾಂಕಿಂಗ್ ವಂಚನೆ",
+        "hi": "बैंकिंग धोखाधड़ी"
+      },
+      "description": {
+        "en": "Fake bank alerts claiming your account, KYC, PAN, or debit card will be blocked unless you act immediately.",
+        "kn": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆ, KYC, PAN ಅಥವಾ ಡೆಬಿಟ್ ಕಾರ್ಡ್ ಸ್ಥಗಿತಗೊಳ್ಳುತ್ತದೆ ಎಂದು ಭಯಪಡಿಸಿ ಮಾಹಿತಿ ಕೇಳುವ ನಕಲಿ ಸಂದೇಶ.",
+        "hi": "नकली बैंक संदेश जो आपका खाता, KYC, PAN या डेबिट कार्ड बंद होने का डर दिखाकर जानकारी मांगते हैं।"
+      },
+      "strong_phrases": [
+        "kyc update", "kyc expired", "account will be blocked", "account suspended",
+        "account has been frozen", "debit card blocked", "pan card update", "re-kyc",
+        "netbanking blocked", "yono account blocked", "sbi yono", "hdfc kyc", "icici kyc",
+        "खाता बंद हो जाएगा", "केवाईसी अपडेट", "बैंक खाता ब्लॉक", "पैन कार्ड अपडेट",
+        "khata band ho jayega", "kyc update kare", "bank account block",
+        "ಖಾತೆ ಬ್ಲಾಕ್", "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸ್ಥಗಿತ", "ಕೆವೈಸಿ ಅಪ್ಡೇಟ್", "khate block", "kyc update madi"
+      ],
+      "context_words": [
+        "bank", "sbi", "hdfc", "icici", "axis", "canara", "rbi", "kyc", "pan",
+        "debit card", "credit card", "ifsc", "netbanking", "ಬ್ಯಾಂಕ್", "ಖಾತೆ", "बैंक", "खाता"
+      ],
+      "weight": 26,
+      "immediate_actions": {
+        "en": [
+          "Do not click any link or call phone numbers mentioned inside the message.",
+          "Open your bank's official app directly or call the number printed on the back of your debit card.",
+          "Never share your OTP, ATM PIN, CVV, or netbanking password."
+        ],
+        "kn": [
+          "ಸಂದೇಶದಲ್ಲಿರುವ ಯಾವುದೇ ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಬೇಡಿ ಮತ್ತು ಅದರಲ್ಲಿರುವ ನಂಬರ್‌ಗೆ ಕರೆ ಮಾಡಬೇಡಿ.",
+          "ನಿಮ್ಮ ಬ್ಯಾಂಕ್‌ನ ಅಧಿಕೃತ ಆ್ಯಪ್ ಅಥವಾ ಡೆಬಿಟ್ ಕಾರ್ಡ್ ಹಿಂಭಾಗದಲ್ಲಿರುವ ಅಧಿಕೃತ ನಂಬರ್ ಮೂಲಕ ಮಾತ್ರ ಪರಿಶೀಲಿಸಿ.",
+          "OTP, ATM ಪಿನ್, CVV ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್‌ಗಳನ್ನು ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ."
+        ],
+        "hi": [
+          "संदेश में दिए गए किसी भी लिंक पर क्लिक न करें और न ही उसमें दिए नंबर पर कॉल करें।",
+          "अपने बैंक के आधिकारिक ऐप या डेबिट कार्ड के पीछे लिखे आधिकारिक नंबर से ही जांच करें।",
+          "अपना OTP, ATM पिन, CVV या नेटबैंकिंग पासवर्ड कभी साझा न करें।"
+        ]
+      },
+      "avoid_actions": {
+        "en": [
+          "Do not enter banking details on unfamiliar web forms.",
+          "Do not install screen-sharing apps requested by callers."
+        ],
+        "kn": [
+          "ಅಪರಿಚಿತ ವೆಬ್‌ಸೈಟ್‌ಗಳಲ್ಲಿ ಬ್ಯಾಂಕ್ ವಿವರಗಳನ್ನು ನಮೂದಿಸಬೇಡಿ.",
+          "ಕರೆ ಮಾಡಿದವರು ಹೇಳುವ ಸ್ಕ್ರೀನ್-ಶೇರಿಂಗ್ ಆ್ಯಪ್‌ಗಳನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಡಿ."
+        ],
+        "hi": [
+          "अनजान वेबसाइट पर अपनी बैंक जानकारी न भरें।",
+          "कॉल करने वाले के कहने पर कोई स्क्रीन-शेयरिंग ऐप इंस्टॉल न करें।"
+        ]
+      }
+    },
+    "upi_payment_fraud": {
+      "labels": {
+        "en": "UPI / Payment Fraud",
+        "kn": "UPI / ಪಾವತಿ ವಂಚನೆ",
+        "hi": "UPI / भुगतान धोखाधड़ी"
+      },
+      "description": {
+        "en": "Attempts to trick you into entering your UPI PIN or scanning a QR code under the false promise of receiving money or cashback.",
+        "kn": "ಹಣ ಅಥವಾ ಕ್ಯಾಶ್‌ಬ್ಯಾಕ್ ಬರುತ್ತದೆ ಎಂದು ನಂಬಿಸಿ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಲು ಅಥವಾ UPI ಪಿನ್ ನಮೂದಿಸಲು ಮೋಸ ಮಾಡುವ ತಂತ್ರ.",
+        "hi": "पैसे या कैशबैक मिलने का झांसा देकर QR कोड स्कैन करवाने या UPI पिन डलवाने की चाल।"
+      },
+      "strong_phrases": [
+        "scan qr to receive", "enter upi pin to receive", "upi pin to get money",
+        "collect request", "accept payment request", "cashback credited", "phonepe reward",
+        "gpay reward", "paytm kyc", "upi blocked", "receive amount by entering pin",
+        "क्यूआर कोड स्कैन करें", "पैसे पाने के लिए पिन", "यूपीआई पिन डालें", "कैशबैक पाने",
+        "qr scan kare paise", "upi pin dale paise",
+        "ಹಣ ಪಡೆಯಲು ಪಿನ್", "ಕ್ಯೂಆರ್ ಕೋಡ್ ಸ್ಕ್ಯಾನ್", "qr ಕೋಡ್ ಸ್ಕ್ಯಾನ್", "upi ಪಿನ್ ನಮೂದಿಸಿ", "ಯುಪಿಐ ಪಿನ್ ನಮೂದಿಸಿ", "hana baralu pin"
+      ],
+      "context_words": [
+        "upi", "qr", "gpay", "google pay", "phonepe", "paytm", "bhim", "pin",
+        "collect", "cashback", "refund", "ಯುಪಿಐ", "ಪಿನ್", "ಕ್ಯಾಶ್‌ಬ್ಯಾಕ್", "यूपीआई", "पिन"
+      ],
+      "weight": 28,
+      "immediate_actions": {
+        "en": [
+          "Remember: you NEVER need to enter your UPI PIN or scan a QR code to receive money.",
+          "Decline any unexpected UPI collect request immediately.",
+          "If money was debited without your consent, call 1930 and report inside your UPI app."
+        ],
+        "kn": [
+          "ನೆನಪಿಡಿ: ಹಣ ಸ್ವೀಕರಿಸಲು ನೀವು ಎಂದಿಗೂ UPI ಪಿನ್ ನಮೂದಿಸಬೇಕಾಗಿಲ್ಲ ಅಥವಾ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಬೇಕಾಗಿಲ್ಲ.",
+          "ಅಪರಿಚಿತ UPI ಹಣ ವಿನಂತಿಯನ್ನು (Collect Request) ತಕ್ಷಣ ತಿರಸ್ಕರಿಸಿ.",
+          "ಹಣ ಕಡಿತವಾಗಿದ್ದರೆ ತಕ್ಷಣ 1930 ಗೆ ಕರೆ ಮಾಡಿ ಮತ್ತು UPI ಆ್ಯಪ್‌ನಲ್ಲಿ ದೂರು ನೀಡಿ."
+        ],
+        "hi": [
+          "याद रखें: पैसे प्राप्त करने के लिए कभी भी UPI पिन डालने या QR कोड स्कैन करने की जरूरत नहीं होती।",
+          "किसी भी अनजान UPI कलेक्ट रिक्वेस्ट को तुरंत अस्वीकार (Decline) करें।",
+          "यदि पैसे कट गए हैं, तो तुरंत 1930 पर कॉल करें और अपने UPI ऐप में रिपोर्ट करें।"
+        ]
+      },
+      "avoid_actions": {
+        "en": [
+          "Do not approve payment requests from buyers or unknown callers.",
+          "Do not share screenshots of UPI QR codes or PINs."
+        ],
+        "kn": [
+          "ಅಪರಿಚಿತ ಖರೀದಿದಾರರು ಅಥವಾ ಕರೆಗಾರರ ಪಾವತಿ ವಿನಂತಿಗಳನ್ನು ಒಪ್ಪಿಕೊಳ್ಳಬೇಡಿ.",
+          "UPI ಪಿನ್ ಅಥವಾ ರಹಸ್ಯ ಕೋಡ್‌ಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಬೇಡಿ."
+        ],
+        "hi": [
+          "अनजान खरीदारों या कॉल करने वालों की पेमेंट रिक्वेस्ट स्वीकार न करें।",
+          "अपना UPI पिन किसी को न बताएं।"
+        ]
+      }
+    },
+    "otp_theft": {
+      "labels": {
+        "en": "OTP Theft",
+        "kn": "OTP ಕಳ್ಳತನ",
+        "hi": "OTP चोरी"
+      },
+      "description": {
+        "en": "Direct or disguised attempts to obtain your One-Time Password (OTP) to take over accounts or authorize transactions.",
+        "kn": "ನಿಮ್ಮ ಖಾತೆ ಪ್ರವೇಶಿಸಲು ಅಥವಾ ಹಣ ಕದಿಯಲು ನಿಮ್ಮ OTP ಸಂಖ್ಯೆಯನ್ನು ಕೇಳುವ ಪ್ರಯತ್ನ.",
+        "hi": "आपके खाते पर कब्जा करने या पैसे निकालने के लिए आपका OTP हासिल करने की कोशिश।"
+      },
+      "strong_phrases": [
+        "share otp", "send otp", "tell me the otp", "read the otp", "forward the otp",
+        "verification code sent", "6 digit code", "4 digit code", "otp for cancellation",
+        "otp batao", "otp bhejo", "ओटीपी बताएं", "ओटीपी भेजें", "कोड बताइए",
+        "otp heli", "otp kalisi", "ಓಟಿಪಿ ಹೇಳಿ", "ಓಟಿಪಿ ಕಳುಹಿಸಿ", "ಕೋಡ್ ಹೇಳಿ"
+      ],
+      "context_words": [
+        "otp", "one time password", "verification code", "pin", "code", "ಓಟಿಪಿ", "ओटीपी"
+      ],
+      "weight": 30,
+      "immediate_actions": {
+        "en": [
+          "Never read out, type, or forward any OTP to anyone — even if they claim to be bank staff or a friend.",
+          "End the call or stop replying to the message immediately.",
+          "If you already shared an OTP, contact your bank immediately to block transactions and call 1930 if funds moved."
+        ],
+        "kn": [
+          "ಬ್ಯಾಂಕ್ ಅಧಿಕಾರಿ ಅಥವಾ ಸ್ನೇಹಿತ ಎಂದು ಹೇಳಿಕೊಂಡರೂ ಯಾರಿಗೂ OTP ಹೇಳಬೇಡಿ ಅಥವಾ ಕಳುಹಿಸಬೇಡಿ.",
+          "ತಕ್ಷಣ ಕರೆಯನ್ನು ಕಡಿತಗೊಳಿಸಿ ಅಥವಾ ಸಂದೇಶಕ್ಕೆ ಉತ್ತರಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿ.",
+          "ನೀವು ಈಗಾಗಲೇ OTP ಹಂಚಿಕೊಂಡಿದ್ದರೆ ತಕ್ಷಣ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಸಂಪರ್ಕಿಸಿ ಖಾತೆಯನ್ನು ಸುರಕ್ಷಿತಗೊಳಿಸಿ."
+        ],
+        "hi": [
+          "चाहे कोई बैंक कर्मचारी या दोस्त होने का दावा करे, किसी को भी OTP न बताएं और न भेजें।",
+          "तुरंत कॉल काट दें या संदेश का जवाब देना बंद करें।",
+          "यदि आप पहले ही OTP बता चुके हैं, तो तुरंत बैंक से संपर्क कर लेनदेन रुकवाएं।"
+        ]
+      },
+      "avoid_actions": {
+        "en": [
+          "Do not forward SMS messages starting with bank transaction alerts or login codes.",
+          "Do not dial *401* or unknown call-forwarding codes."
+        ],
+        "kn": [
+          "ಬ್ಯಾಂಕ್ ಲಾಗಿನ್ ಅಥವಾ ವಹಿವಾಟು ಕೋಡ್‌ಗಳ SMS ಅನ್ನು ಯಾರಿಗೂ ಫಾರ್ವರ್ಡ್ ಮಾಡಬೇಡಿ.",
+          "*401* ನಂತಹ ಅಪರಿಚಿತ ಕಾಲ್-ಫಾರ್ವರ್ಡಿಂಗ್ ಕೋಡ್‌ಗಳನ್ನು ಡಯಲ್ ಮಾಡಬೇಡಿ."
+        ],
+        "hi": [
+          "बैंक लॉगिन या ट्रांजेक्शन कोड वाले SMS किसी को फॉरवर्ड न करें।",
+          "*401* जैसे अनजान कॉल-फॉरवर्डिंग कोड डायल न करें।"
+        ]
+      }
+    },
+    "digital_arrest": {
+      "labels": {
+        "en": "Digital Arrest Scam",
+        "kn": "ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್ ವಂಚನೆ",
+        "hi": "डिजिटल अरेस्ट धोखाधड़ी"
+      },
+      "description": {
+        "en": "Scammers pose as Police, CBI, ED, NCB, Customs, or TRAI officers, claim a parcel or crime is linked to your Aadhaar, and coerce you into staying on a video call or transferring money.",
+        "kn": "ಪೊಲೀಸ್, CBI, ಕಸ್ಟಮ್ಸ್ ಅಥವಾ TRAI ಅಧಿಕಾರಿಗಳಂತೆ ನಟಿಸಿ, ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ಅಕ್ರಮ ಪಾರ್ಸೆಲ್ ಅಥವಾ ಪ್ರಕರಣವಿದೆ ಎಂದು ಹೆದರಿಸಿ ವೀಡಿಯೊ ಕರೆ ಅಥವಾ ಹಣ ಕೇಳುವ ವಂಚನೆ.",
+        "hi": "पुलिस, CBI, कस्टम या TRAI अधिकारी बनकर आपके नाम पर अवैध पार्सल या केस होने का डर दिखाकर वीडियो कॉल या पैसे मांगने की ठगी।"
+      },
+      "strong_phrases": [
+        "digital arrest", "arrest warrant", "cbi officer", "cyber cell", "ncb",
+        "enforcement directorate", "money laundering", "drugs in parcel", "illegal parcel",
+        "trai disconnecting", "stay on video call", "skype interrogation", "aadhaar linked to crime",
+        "non bailable warrant", "supreme court order", "rbi verification account",
+        "डिजिटल अरेस्ट", "गिरफ्तारी वारंट", "सीबीआई", "पार्सल में ड्रग्स", "वीडियो कॉल पर रहें",
+        "ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್", "ಅರೆಸ್ಟ್ ವಾರಂಟ್", "ಪೊಲೀಸ್ ಕೇಸ್", "ಡ್ರಗ್ಸ್ ಪಾರ್ಸೆಲ್", "ವೀಡಿಯೊ ಕಾಲ್"
+      ],
+      "context_words": [
+        "police", "cbi", "ed", "customs", "fedex", "trai", "warrant", "fir",
+        "aadhaar", "parcel", "skype", "video call", "arrest", "ಪೊಲೀಸ್", "पुलिस", "वारंट"
+      ],
+      "weight": 34,
+      "immediate_actions": {
+        "en": [
+          "Note clearly: Indian police and central agencies NEVER conduct 'digital arrests' or interrogations over WhatsApp or Skype video calls, and NEVER ask you to transfer money for verification.",
+          "Disconnect the call or video chat immediately and speak with a trusted family member.",
+          "Report the number on Sanchar Saathi Chakshu or call 1930."
+        ],
+        "kn": [
+          "ಸ್ಪಷ್ಟವಾಗಿ ತಿಳಿಯಿರಿ: ಭಾರತೀಯ ಪೊಲೀಸ್ ಅಥವಾ ಸರ್ಕಾರಿ ಸಂಸ್ಥೆಗಳು WhatsApp/Skype ಮೂಲಕ 'ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್' ಮಾಡುವುದಿಲ್ಲ ಮತ್ತು ಪರಿಶೀಲನೆಗೆ ಹಣ ಕೇಳುವುದಿಲ್ಲ.",
+          "ತಕ್ಷಣ ಕರೆಯನ್ನು ಕಡಿತಗೊಳಿಸಿ ಮತ್ತು ನಿಮ್ಮ ಕುಟುಂಬದವರೊಂದಿಗೆ ಮಾತನಾಡಿ.",
+          "1930 ಗೆ ಕರೆ ಮಾಡಿ ಅಥವಾ cybercrime.gov.in ನಲ್ಲಿ ವರದಿ ಮಾಡಿ."
+        ],
+        "hi": [
+          "स्पष्ट समझ लें: भारतीय पुलिस या कोई भी जांच एजेंसी WhatsApp या Skype वीडियो कॉल पर 'डिजिटल अरेस्ट' नहीं करती और न ही वेरिफिकेशन के नाम पर पैसे मांगती है।",
+          "तुरंत कॉल या वीडियो चैट काट दें और परिवार के किसी भरोसेमंद सदस्य से बात करें।",
+          "1930 पर कॉल करें या cybercrime.gov.in पर रिपोर्ट करें।"
+        ]
+      },
+      "avoid_actions": {
+        "en": [
+          "Do not obey instructions to keep the room locked or stay silent from family.",
+          "Do not transfer funds to any 'RBI safe account' or 'court escrow account'."
+        ],
+        "kn": [
+          "ಕುಟುಂಬದವರಿಗೆ ಹೇಳಬೇಡಿ ಎಂದು ಒತ್ತಾಯಿಸಿದರೆ ಅದನ್ನು ಕೇಳಬೇಡಿ.",
+          "ಯಾವುದೇ 'ಸುರಕ್ಷಿತ ಖಾತೆ'ಗೆ ಹಣ ವರ್ಗಾಯಿಸಬೇಡಿ."
+        ],
+        "hi": [
+          "परिवार से बात छिपाने या कमरे में बंद रहने के दबाव में न आएं।",
+          "किसी भी 'RBI सेफ अकाउंट' में पैसे ट्रांसफर न करें।"
+        ]
+      }
+    },
+    "phishing": {
+      "labels": {
+        "en": "Phishing & Malicious Link",
+        "kn": "ಫಿಶಿಂಗ್ ಮತ್ತು ನಕಲಿ ಲಿಂಕ್",
+        "hi": "फ़िशिंग और नकली लिंक"
+      },
+      "description": {
+        "en": "Deceptive messages containing suspicious, shortened, or lookalike links or APK files designed to steal passwords or infect your phone.",
+        "kn": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಕದಿಯಲು ಅಥವಾ ಫೋನ್ ಹ್ಯಾಕ್ ಮಾಡಲು ನಕಲಿ ಲಿಂಕ್ ಅಥವಾ APK ಫೈಲ್ ಕಳುಹಿಸುವ ವಂಚನೆ.",
+        "hi": "पासवर्ड चुराने या फोन हैक करने के लिए नकली वेबसाइट लिंक या APK फाइल भेजने वाला घोटाला।"
+      },
+      "strong_phrases": [
+        "click the link below", "verify via link", "download apk", "install app from link",
+        "bit.ly", "tinyurl", "shorturl", "ngrok", "login here to verify",
+        "इस लिंक पर क्लिक करें", "ऐप डाउनलोड करें", "लिंक खोलें",
+        "ಈ ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಿ", "ಲಿಂಕ್ ಓಪನ್ ಮಾಡಿ", "ಆ್ಯಪ್ ಇನ್ಸ್ಟಾಲ್"
+      ],
+      "context_words": [
+        "http://", "https://", "apk", "click", "link", "login", "verify", "portal",
+        "ಲಿಂಕ್", "लिंक"
+      ],
+      "weight": 22,
+      "immediate_actions": {
+        "en": [
+          "Do not click unverified or shortened links sent via SMS, WhatsApp, or email.",
+          "Never install .apk files sent through messaging apps.",
+          "If you already clicked and entered credentials, change your passwords immediately from a clean device."
+        ],
+        "kn": [
+          "SMS ಅಥವಾ WhatsApp ಮೂಲಕ ಬಂದ ಅಪರಿಚಿತ ಲಿಂಕ್‌ಗಳನ್ನು ಕ್ಲಿಕ್ ಮಾಡಬೇಡಿ.",
+          "ಮೆಸೇಜಿಂಗ್ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಬಂದ .apk ಫೈಲ್‌ಗಳನ್ನು ಎಂದಿಗೂ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಡಿ.",
+          "ನೀವು ಈಗಾಗಲೇ ಲಿಂಕ್‌ನಲ್ಲಿ ವಿವರ ನಮೂದಿಸಿದ್ದರೆ ತಕ್ಷಣ ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಯಿಸಿ."
+        ],
+        "hi": [
+          "SMS या WhatsApp पर आए अनजान या छोटे लिंक पर क्लिक न करें।",
+          "मैसेजिंग ऐप पर भेजी गई .apk फाइल कभी इंस्टॉल न करें।",
+          "यदि आपने लिंक पर जानकारी भर दी है, तो तुरंत दूसरे सुरक्षित डिवाइस से अपना पासवर्ड बदलें।"
+        ]
+      },
+      "avoid_actions": {
+        "en": [
+          "Do not grant accessibility or SMS-reading permissions to unknown apps."
+        ],
+        "kn": [
+          "ಅಪರಿಚಿತ ಆ್ಯಪ್‌ಗಳಿಗೆ SMS ಅಥವಾ ಫೋನ್ ನಿಯಂತ್ರಣ ಅನುಮತಿ ನೀಡಬೇಡಿ."
+        ],
+        "hi": [
+          "अनजान ऐप्स को SMS पढ़ने या एक्सेसिबिलिटी की अनुमति न दें।"
+        ]
+      }
+    },
+    "job_scams": {
+      "labels": {
+        "en": "Fake Job / Task Scam",
+        "kn": "ನಕಲಿ ಉದ್ಯೋಗ / ಟಾಸ್ಕ್ ವಂಚನೆ",
+        "hi": "नकली नौकरी / टास्क धोखाधड़ी"
+      },
+      "description": {
+        "en": "Fraudulent work-from-home offers, paid rating/like tasks on Telegram, or job offers demanding upfront registration or security deposits.",
+        "kn": "ಮನೆಯಿಂದಲೇ ಕೆಲಸ, Telegram ಟಾಸ್ಕ್‌ಗಳು ಅಥವಾ ಉದ್ಯೋಗಕ್ಕಾಗಿ ಮುಂಗಡ ಹಣ/ರಿಜಿಸ್ಟ್ರೇಷನ್ ಶುಲ್ಕ ಕೇಳುವ ನಕಲಿ ಜಾಹೀರಾತು.",
+        "hi": "घर बैठे काम, Telegram टास्क या नौकरी के नाम पर रजिस्ट्रेशन या सिक्योरिटी फीस मांगने वाली ठगी।"
+      },
+      "strong_phrases": [
+        "part time job", "work from home earn", "earn daily", "like and subscribe earn",
+        "telegram task", "prepaid task", "registration fee for job", "security deposit for laptop",
+        "hr offering", "salary per day", "hotel review task", "youtube like task",
+        "घर बैठे कमाएं", "पार्ट टाइम जॉब", "टास्क पूरा करें", "रजिस्ट्रेशन फीस",
+        "ಮನೆಯಿಂದಲೇ ಕೆಲಸ", "ಪ್ರತಿದಿನ ಗಳಿಸಿ", "ಟಾಸ್ಕ್ ಪೂರ್ಣಗೊಳಿಸಿ", "ರಿಜಿಸ್ಟ್ರೇಷನ್ ಶುಲ್ಕ"
+      ],
+      "context_words": [
+        "job", "hiring", "salary", "part-time", "work from home", "telegram", "task",
+        "commission", "deposit", "ಕೆಲಸ", "ಉದ್ಯೋಗ", "नौकरी", "कमाई"
+      ],
+      "weight": 24,
+      "immediate_actions": {
+        "en": [
+          "Legitimate employers never ask candidates to pay registration fees, security deposits, or 'prepaid task' money.",
+          "Verify job offers directly on the company's official career website.",
+          "Block the recruiter on WhatsApp/Telegram if they push for payments."
+        ],
+        "kn": [
+          "ನಿಜವಾದ ಕಂಪನಿಗಳು ಉದ್ಯೋಗಕ್ಕಾಗಿ ಮುಂಗಡ ಶುಲ್ಕ ಅಥವಾ 'ಪ್ರಿಪೇಯ್ಡ್ ಟಾಸ್ಕ್' ಹಣವನ್ನು ಕೇಳುವುದಿಲ್ಲ.",
+          "ಕಂಪನಿಯ ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಉದ್ಯೋಗದ ಸತ್ಯಾಸತ್ಯತೆ ಪರಿಶೀಲಿಸಿ.",
+          "ಹಣ ಕೇಳುವವರನ್ನು ತಕ್ಷಣ ಬ್ಲಾಕ್ ಮಾಡಿ."
+        ],
+        "hi": [
+          "असली कंपनियां नौकरी देने के लिए रजिस्ट्रेशन फीस या 'प्रीपेड टास्क' के पैसे नहीं मांगतीं।",
+          "कंपनी की आधिकारिक वेबसाइट पर जाकर नौकरी की पुष्टि करें।",
+          "पैसे मांगने वाले व्यक्ति को तुरंत ब्लॉक करें।"
+        ]
+      },
+      "avoid_actions": {
+        "en": [
+          "Do not pay small initial amounts hoping to unlock larger 'commission' withdrawals."
+        ],
+        "kn": [
+          "ಹೆಚ್ಚಿನ ಕಮಿಷನ್ ಸಿಗುತ್ತದೆ ಎಂದು ಸಣ್ಣ ಮೊತ್ತ ಪಾವತಿಸಬೇಡಿ."
+        ],
+        "hi": [
+          "ज्यादा कमीशन निकालने के लालच में कोई शुरुआती रकम न जमा करें।"
+        ]
+      }
+    },
+    "investment_scams": {
+      "labels": {
+        "en": "Investment & Crypto Scam",
+        "kn": "ಹೂಡಿಕೆ ಮತ್ತು ಕ್ರಿಪ್ಟೋ ವಂಚನೆ",
+        "hi": "निवेश और क्रिप्टो धोखाधड़ी"
+      },
+      "description": {
+        "en": "Promises of guaranteed high returns, doubled money, VIP stock tips, or fake crypto trading platforms.",
+        "kn": "ಖಚಿತ ಹೆಚ್ಚಿನ ಲಾಭ, ಹಣ ದ್ವಿಗುಣ ಅಥವಾ VIP ಷೇರು ಸಲಹೆಗಳ ಹೆಸರಿನಲ್ಲಿ ಹಣ ಹೂಡಿಸಲು ಪ್ರೇರೇಪಿಸುವ ವಂಚನೆ.",
+        "hi": "गारंटीड मुनाफा, पैसा दोगुना करने या VIP स्टॉक टिप्स के नाम पर निवेश करवाने की ठगी।"
+      },
+      "strong_phrases": [
+        "guaranteed profit", "double your money", "100% return", "daily profit",
+        "vip trading group", "crypto investment", "sebi registered tip", "upper circuit stock",
+        "forex signal", "पैसा डबल", "गारंटीड मुनाफा", "रोजाना कमाई",
+        "ಹಣ ಡಬಲ್", "ಖಚಿತ ಲಾಭ", "ಹೂಡಿಕೆ ಮಾಡಿ"
+      ],
+      "context_words": [
+        "invest", "trading", "crypto", "bitcoin", "stock", "profit", "return", "roi",
+        "demat", "ipo", "ಹೂಡಿಕೆ", "ಲಾಭ", "निवेश", "मुनाफा"
+      ],
+      "weight": 25,
+      "immediate_actions": {
+        "en": [
+          "No legitimate investment can guarantee fixed high daily returns or double your money.",
+          "Check SEBI registration on sebi.gov.in before trusting any investment advisor.",
+          "Leave unsolicited WhatsApp/Telegram trading groups immediately."
+        ],
+        "kn": [
+          "ಯಾವುದೇ ಕಾನೂನುಬದ್ಧ ಹೂಡಿಕೆಯೂ ಪ್ರತಿದಿನ ಖಚಿತ ಲಾಭ ಅಥವಾ ಹಣ ದ್ವಿಗುಣ ಭರವಸೆ ನೀಡುವುದಿಲ್ಲ.",
+          "ಹೂಡಿಕೆ ಸಲಹೆಗಾರರು SEBI ನಲ್ಲಿ ನೋಂದಾಯಿತರಾಗಿದ್ದಾರೆಯೇ ಎಂದು sebi.gov.in ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.",
+          "ಅಪರಿಚಿತ ಟ್ರೇಡಿಂಗ್ ಗ್ರೂಪ್‌ಗಳಿಂದ ತಕ್ಷಣ ಹೊರಬನ್ನಿ."
+        ],
+        "hi": [
+          "कोई भी वैध निवेश रोजाना गारंटीड मुनाफा या पैसा दोगुना करने का वादा नहीं कर सकता।",
+          "किसी सलाहकार पर भरोसा करने से पहले sebi.gov.in पर उनका पंजीकरण जांचें।",
+          "अनजान WhatsApp/Telegram ट्रेडिंग ग्रुप तुरंत छोड़ दें।"
+        ]
+      },
+      "avoid_actions": {
+        "en": [
+          "Do not transfer money to personal bank accounts or unknown UPI IDs for stock/crypto trading."
+        ],
+        "kn": [
+          "ಟ್ರೇಡಿಂಗ್ ಹೆಸರಿನಲ್ಲಿ ವೈಯಕ್ತಿಕ ಬ್ಯಾಂಕ್ ಖಾತೆಗಳಿಗೆ ಹಣ ಕಳುಹಿಸಬೇಡಿ."
+        ],
+        "hi": [
+          "ट्रेडिंग के नाम पर किसी निजी बैंक खाते या अनजान UPI ID में पैसे न भेजें।"
+        ]
+      }
+    },
+    "lottery_reward_scams": {
+      "labels": {
+        "en": "Lottery & Prize Scam",
+        "kn": "ಲಾಟರಿ ಮತ್ತು ಬಹುಮಾನ ವಂಚನೆ",
+        "hi": "लॉटरी और इनाम धोखाधड़ी"
+      },
+      "description": {
+        "en": "Claims that you won a lottery, KBC prize, gift voucher, or lucky draw, followed by requests for processing fees or taxes.",
+        "kn": "ನೀವು ಲಾಟರಿ, KBC ಬಹುಮಾನ ಅಥವಾ ಉಡುಗೊರೆ ಗೆದ್ದಿದ್ದೀರಿ ಎಂದು ನಂಬಿಸಿ ಶುಲ್ಕ ಅಥವಾ ತೆರಿಗೆ ಕೇಳುವ ವಂಚನೆ.",
+        "hi": "लॉटरी, KBC इनाम या लकी ड्रा जीतने का झूठा दावा कर प्रोसेसिंग फीस या टैक्स मांगने वाली ठगी।"
+      },
+      "strong_phrases": [
+        "won lottery", "kbc winner", "lucky draw winner", "congratulations you won",
+        "claim your prize", "processing fee to claim", "tax fee for prize", "unclaimed reward",
+        "लॉटरी जीती", "केबीसी इनाम", "इनाम जीतने पर", "प्रोसेसिंग फीस",
+        "ಲಾಟರಿ ಗೆದ್ದಿದ್ದೀರಿ", "ಬಹುಮಾನ ಗೆದ್ದಿದ್ದೀರಿ", "ಪ್ರೊಸೆಸಿಂಗ್ ಶುಲ್ಕ"
+      ],
+      "context_words": [
+        "lottery", "prize", "winner", "jackpot", "kbc", "reward", "voucher", "lucky draw",
+        "ಲಾಟರಿ", "ಬಹುಮಾನ", "लॉटरी", "इनाम"
+      ],
+      "weight": 26,
+      "immediate_actions": {
+        "en": [
+          "You cannot win a lottery or contest you never entered.",
+          "Genuine prizes never require paying upfront tax, GST, or processing fees to an individual.",
+          "Delete the message and block the sender."
+        ],
+        "kn": [
+          "ನೀವು ಭಾಗವಹಿಸದ ಲಾಟರಿ ಅಥವಾ ಸ್ಪರ್ಧೆಯನ್ನು ನೀವು ಗೆಲ್ಲಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+          "ನಿಜವಾದ ಬಹುಮಾನಗಳಿಗೆ ಮುಂಗಡ ಶುಲ್ಕ ಅಥವಾ ತೆರಿಗೆ ಕಟ್ಟಬೇಕಾಗಿಲ್ಲ.",
+          "ಸಂದೇಶವನ್ನು ಅಳಿಸಿ ಮತ್ತು ಕಳುಹಿಸಿದವರನ್ನು ಬ್ಲಾಕ್ ಮಾಡಿ."
+        ],
+        "hi": [
+          "जिस लॉटरी में आपने हिस्सा ही नहीं लिया, उसे आप नहीं जीत सकते।",
+          "असली इनाम पाने के लिए कभी पहले से टैक्स या प्रोसेसिंग फीस नहीं देनी पड़ती।",
+          "संदेश को हटाएं और भेजने वाले को ब्लॉक करें।"
+        ]
+      },
+      "avoid_actions": {
+        "en": [
+          "Do not send Aadhaar/PAN photos or pay any advance fee to claim a prize."
+        ],
+        "kn": [
+          "ಬಹುಮಾನಕ್ಕಾಗಿ ಆಧಾರ್/ಪ್ಯಾನ್ ಫೋಟೋ ಅಥವಾ ಮುಂಗಡ ಹಣ ಕಳುಹಿಸಬೇಡಿ."
+        ],
+        "hi": [
+          "इनाम के नाम पर आधार/पैन फोटो या कोई एडवांस फीस न भेजें।"
+        ]
+      }
+    },
+    "delivery_scams": {
+      "labels": {
+        "en": "Delivery & Customs Scam",
+        "kn": "ಡೆಲಿವರಿ ಮತ್ತು ಕಸ್ಟಮ್ಸ್ ವಂಚನೆ",
+        "hi": "डिलीवरी और कस्टम धोखाधड़ी"
+      },
+      "description": {
+        "en": "Fake courier or India Post alerts claiming a package is held due to incomplete address or unpaid customs fee, urging you to click a link or pay.",
+        "kn": "ನಿಮ್ಮ ಪಾರ್ಸೆಲ್ ತಡೆಹಿಡಿಯಲಾಗಿದೆ, ವಿಳಾಸ ನವೀಕರಿಸಿ ಅಥವಾ ಸಣ್ಣ ಶುಲ್ಕ ಪಾವತಿಸಿ ಎಂದು ನಕಲಿ ಲಿಂಕ್ ಕಳುಹಿಸುವ ವಂಚನೆ.",
+        "hi": "पता अधूरा होने या कस्टम शुल्क के नाम पर पार्सल रुके होने का झूठा संदेश और नकली भुगतान लिंक।"
+      },
+      "strong_phrases": [
+        "package is on hold", "delivery failed incomplete address", "india post parcel",
+        "update delivery address", "customs clearance fee", "courier detained", "re-delivery fee",
+        "पार्सल रुका हुआ", "पता अपडेट करें", "कस्टम शुल्क",
+        "ಪಾರ್ಸೆಲ್ ತಡೆಹಿಡಿಯಲಾಗಿದೆ", "ವಿಳಾಸ ಅಪ್ಡೇಟ್", "ಕಸ್ಟಮ್ಸ್ ಶುಲ್ಕ"
+      ],
+      "context_words": [
+        "parcel", "courier", "delivery", "india post", "dhl", "fedex", "bluedart",
+        "customs", "tracking", "shipment", "ಪಾರ್ಸೆಲ್", "पार्सल"
+      ],
+      "weight": 22,
+      "immediate_actions": {
+        "en": [
+          "Check your delivery status only on the official shopping app or courier website where you placed the order.",
+          "Do not pay small ₹10–₹50 'redelivery' fees on unknown links — scammers use these pages to capture card details."
+        ],
+        "kn": [
+          "ನೀವು ಆರ್ಡರ್ ಮಾಡಿದ ಅಧಿಕೃತ ಆ್ಯಪ್ ಅಥವಾ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಮಾತ್ರ ಪಾರ್ಸೆಲ್ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ.",
+          "ಅಪರಿಚಿತ ಲಿಂಕ್‌ಗಳಲ್ಲಿ ₹10–₹50 ರೀ-ಡೆಲಿವರಿ ಶುಲ್ಕ ಪಾವತಿಸಬೇಡಿ; ಇದು ಕಾರ್ಡ್ ವಿವರ ಕದಿಯುವ ತಂತ್ರವಾಗಿದೆ."
+        ],
+        "hi": [
+          "अपने ऑर्डर की स्थिति केवल उसी आधिकारिक शॉपिंग ऐप या कूरियर वेबसाइट पर जांचें।",
+          "अनजान लिंक पर ₹10–₹50 की री-डिलीवरी फीस न भरें; इससे आपके कार्ड की जानकारी चुराई जा सकती है।"
+        ]
+      },
+      "avoid_actions": {
+        "en": [
+          "Do not enter debit/credit card numbers or OTPs on courier tracking links."
+        ],
+        "kn": [
+          "ಅಪರಿಚಿತ ಟ್ರ್ಯಾಕಿಂಗ್ ಲಿಂಕ್‌ಗಳಲ್ಲಿ ಕಾರ್ಡ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಬೇಡಿ."
+        ],
+        "hi": [
+          "किसी अनजान ट्रैकिंग लिंक पर कार्ड नंबर या OTP न डालें।"
+        ]
+      }
+    },
+    "impersonation_scams": {
+      "labels": {
+        "en": "Impersonation Scam",
+        "kn": "ನಕಲಿ ಗುರುತು (ಇಂಪರ್ಸನೇಷನ್) ವಂಚನೆ",
+        "hi": "पहचान बदलकर धोखाधड़ी (इम्परसोनेशन)"
+      },
+      "description": {
+        "en": "Someone pretending to be a relative, friend, boss, electricity officer, or telecom official asking for urgent money, gift cards, or verification.",
+        "kn": "ನಿಮ್ಮ ಸಂಬಂಧಿಕರು, ಸ್ನೇಹಿತರು, ಬಾಸ್ ಅಥವಾ ವಿದ್ಯುತ್/ಟೆಲಿಕಾಂ ಅಧಿಕಾರಿಯಂತೆ ನಟಿಸಿ ತುರ್ತು ಹಣ ಕೇಳುವ ವಂಚನೆ.",
+        "hi": "रिश्तेदार, दोस्त, बॉस या बिजली/टेलीकॉम अधिकारी बनकर तुरंत पैसे या भुगतान मांगने की ठगी।"
+      },
+      "strong_phrases": [
+        "electricity will be disconnected", "power disconnection tonight", "new number save this",
+        "stuck in emergency send money", "boss urgent gift cards", "sim will be blocked",
+        "बिजली कट जाएगी", "नया नंबर है पैसे भेजो", "सिम बंद हो जाएगा",
+        "ಕರೆಂಟ್ ಕಟ್ ಆಗುತ್ತದೆ", "ಹೊಸ ನಂಬರ್ ಹಣ ಕಳುಹಿಸಿ", "ಸಿಮ್ ಬ್ಲಾಕ್"
+      ],
+      "context_words": [
+        "electricity", "bill", "disconnection", "sim", "boss", "ceo", "relative",
+        "hospital", "accident", "urgent money", "ವಿದ್ಯುತ್", "ಬಿಲ್", "बिजली", "बिल"
+      ],
+      "weight": 24,
+      "immediate_actions": {
+        "en": [
+          "Always verify by calling the person on their previously saved phone number — never the new number in the message.",
+          "For electricity or telecom alerts, check directly in your official utility app or consumer portal."
+        ],
+        "kn": [
+          "ಹಳೆಯ ಸೇವ್ ಮಾಡಿದ ನಂಬರ್‌ಗೆ ಕರೆ ಮಾಡಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳದೆ ಯಾರಿಗೂ ಹಣ ಕಳುಹಿಸಬೇಡಿ.",
+          "ವಿದ್ಯುತ್ ಅಥವಾ ಸಿಮ್ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಅಧಿಕೃತ ಆ್ಯಪ್‌ನಲ್ಲಿ ಮಾತ್ರ ಪರಿಶೀಲಿಸಿ."
+        ],
+        "hi": [
+          "संदेश में आए नए नंबर पर भरोसा न करें; पहले से सेव पुराने नंबर पर कॉल करके पुष्टि करें।",
+          "बिजली या सिम बंद होने की चेतावनी को आधिकारिक ऐप या वेबसाइट पर जांचें।"
+        ]
+      },
+      "avoid_actions": {
+        "en": [
+          "Do not transfer money based solely on a WhatsApp profile photo or display name."
+        ],
+        "kn": [
+          "WhatsApp ಪ್ರೊಫೈಲ್ ಫೋಟೋ ನೋಡಿ ಹಣ ವರ್ಗಾಯಿಸಬೇಡಿ."
+        ],
+        "hi": [
+          "केवल WhatsApp प्रोफाइल फोटो देखकर पैसे न भेजें।"
+        ]
+      }
+    },
+    "romance_scams": {
+      "labels": {
+        "en": "Romance & Gift Scam",
+        "kn": "ರೊಮ್ಯಾನ್ಸ್ ಮತ್ತು ಗಿಫ್ಟ್ ವಂಚನೆ",
+        "hi": "रोमांस और गिफ्ट धोखाधड़ी"
+      },
+      "description": {
+        "en": "Online contacts building quick emotional trust and then claiming an expensive gift or emergency requires you to pay customs or clearance fees.",
+        "kn": "ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಸ್ನೇಹ ಅಥವಾ ಪ್ರೀತಿ ಬೆಳೆಸಿ, ನಂತರ ದುಬಾರಿ ಉಡುಗೊರೆ ಅಥವಾ ತುರ್ತು ಪರಿಸ್ಥಿತಿಯ ನೆಪದಲ್ಲಿ ಹಣ ಕೇಳುವ ವಂಚನೆ.",
+        "hi": "ऑनलाइन भावनात्मक रिश्ता बनाकर कीमती गिफ्ट कस्टम में फंसने या इमरजेंसी का बहाना कर पैसे मांगने की ठगी।"
+      },
+      "strong_phrases": [
+        "sent you a gift parcel", "gift stuck at airport customs", "pay clearance for my gift",
+        "stuck at airport need money", "my love please pay", "marry you after i arrive",
+        "गिफ्ट कस्टम में फंसा है", "एयरपोर्ट पर फंसा हूं",
+        "ಗಿಫ್ಟ್ ಕಸ್ಟಮ್ಸ್ ನಲ್ಲಿ", "ಏರ್ಪೋರ್ಟ್ ನಲ್ಲಿ ಸಿಕ್ಕಿಹಾಕಿಕೊಂಡಿದ್ದೇನೆ"
+      ],
+      "context_words": [
+        "gift", "customs", "airport", "darling", "love", "parcel", "dollars", "pounds"
+      ],
+      "weight": 24,
+      "immediate_actions": {
+        "en": [
+          "Be cautious of online contacts you have never met in person who ask for money, customs fees, or emergency transfers.",
+          "Real airport customs never ask recipients to transfer money to personal bank accounts."
+        ],
+        "kn": [
+          "ನೀವು ನೇರವಾಗಿ ಭೇಟಿಯಾಗದ ಆನ್‌ಲೈನ್ ವ್ಯಕ್ತಿಗಳು ಉಡುಗೊರೆ ಅಥವಾ ತುರ್ತು ನೆಪದಲ್ಲಿ ಹಣ ಕೇಳಿದರೆ ಎಚ್ಚರದಿಂದಿರಿ.",
+          "ಕಸ್ಟಮ್ಸ್ ಅಧಿಕಾರಿಗಳು ವೈಯಕ್ತಿಕ ಖಾತೆಗಳಿಗೆ ಹಣ ಕಳುಹಿಸಲು ಕೇಳುವುದಿಲ್ಲ."
+        ],
+        "hi": [
+          "जिस व्यक्ति से आप कभी आमने-सामने नहीं मिले, उसके कहने पर गिफ्ट या कस्टम फीस के लिए पैसे न भेजें।",
+          "असली कस्टम विभाग कभी निजी बैंक खातों में पैसे जमा करने को नहीं कहता।"
+        ]
+      },
+      "avoid_actions": {
+        "en": [
+          "Do not share intimate photos, financial details, or send money to unverified online acquaintances."
+        ],
+        "kn": [
+          "ಖಾಸಗಿ ಫೋಟೋಗಳು ಅಥವಾ ಆರ್ಥಿಕ ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಬೇಡಿ."
+        ],
+        "hi": [
+          "निजी तस्वीरें या बैंक विवरण अनजान ऑनलाइन परिचितों से साझा न करें।"
+        ]
+      }
+    },
+    "other_suspicious": {
+      "labels": {
+        "en": "Other Suspicious Communication",
+        "kn": "ಇತರ ಅನುಮಾನಾಸ್ಪದ ಸಂದೇಶ",
+        "hi": "अन्य संदिग्ध संदेश"
+      },
+      "description": {
+        "en": "Contains suspicious indicators or manipulation cues that do not fit a single narrow scam template and require independent verification.",
+        "kn": "ಸಾಮಾನ್ಯ ವಂಚನೆ ಮಾದರಿಗೆ ನಿಖರವಾಗಿ ಹೊಂದಿಕೆಯಾಗದಿದ್ದರೂ ಅನುಮಾನಾಸ್ಪದ ಅಂಶಗಳನ್ನು ಹೊಂದಿರುವ ಸಂದೇಶ.",
+        "hi": "इसमें संदिग्ध संकेत या दबाव डालने वाले शब्द हैं जिनकी स्वतंत्र रूप से जांच आवश्यक है।"
+      },
+      "strong_phrases": [],
+      "context_words": [],
+      "weight": 12,
+      "immediate_actions": {
+        "en": [
+          "Pause and independently verify the sender through an official website or known phone number.",
+          "Do not share sensitive personal details, OTPs, or payments until verified."
+        ],
+        "kn": [
+          "ಸ್ವಲ್ಪ ನಿಲ್ಲಿಸಿ, ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ಅಥವಾ ಪರಿಚಿತ ನಂಬರ್ ಮೂಲಕ ಕಳುಹಿಸಿದವರನ್ನು ಪರಿಶೀಲಿಸಿ.",
+          "ಖಚಿತವಾಗುವವರೆಗೆ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ, OTP ಅಥವಾ ಹಣ ನೀಡಬೇಡಿ."
+        ],
+        "hi": [
+          "रुकें और आधिकारिक वेबसाइट या परिचित नंबर के जरिए भेजने वाले की पुष्टि करें।",
+          "पुष्टि होने तक कोई संवेदनशील जानकारी, OTP या पैसे न दें।"
+        ]
+      },
+      "avoid_actions": {
+        "en": [
+          "Do not act under time pressure from an unsolicited message."
+        ],
+        "kn": [
+          "ಅಪರಿಚಿತ ಸಂದೇಶದ ಒತ್ತಡಕ್ಕೆ ಒಳಗಾಗಿ ತಕ್ಷಣ ನಿರ್ಧಾರ ತೆಗೆದುಕೊಳ್ಳಬೇಡಿ."
+        ],
+        "hi": [
+          "किसी अनजान संदेश के दबाव में आकर जल्दबाजी में कदम न उठाएं।"
+        ]
+      }
+    }
+  },
+  "manipulation_tactics": {
+    "fear_induction": {
+      "names": {
+        "en": "Fear Induction",
+        "kn": "ಭಯ ಹುಟ್ಟಿಸುವ ತಂತ್ರ",
+        "hi": "डर पैदा करना"
+      },
+      "explanation": {
+        "en": "Creates panic about losing your bank account, money, SIM card, electricity, or facing legal trouble so you stop thinking calmly.",
+        "kn": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆ, ಹಣ, ಸಿಮ್ ಅಥವಾ ವಿದ್ಯುತ್ ಕಡಿತಗೊಳ್ಳುತ್ತದೆ ಅಥವಾ ಕಾನೂನು ಕ್ರಮವಾಗುತ್ತದೆ ಎಂದು ಭಯ ಹುಟ್ಟಿಸುವುದು.",
+        "hi": "खाता बंद होने, पैसे डूबने, सिम/बिजली कटने या कानूनी कार्रवाई का डर दिखाकर घबराहट पैदा करना।"
+      },
+      "why_dangerous": {
+        "en": "Fear triggers hasty reactions and pushes victims to bypass normal verification checks.",
+        "kn": "ಭಯದಿಂದ ಜನರು ಯೋಚಿಸದೆ ತಕ್ಷಣ ತಪ್ಪು ನಿರ್ಧಾರ ತೆಗೆದುಕೊಳ್ಳುತ್ತಾರೆ.",
+        "hi": "डर के कारण व्यक्ति शांत दिमाग से जांच नहीं कर पाता और गलत कदम उठा लेता है।"
+      },
+      "patterns": [
+        "account\\s+(will\\s+be\\s+|has\\s+been\\s+)?(blocked|suspended|frozen|closed|terminated)",
+        "card\\s+(will\\s+be\\s+)?(blocked|deactivated)",
+        "sim\\s+(will\\s+be\\s+)?(blocked|deactivated|disconnected)",
+        "electricity\\s+(will\\s+be\\s+)?disconnected",
+        "legal\\s+action", "police\\s+case", "criminal\\s+case", "money\\s+laundering",
+        "seized", "frozen", "penalty", "fine", "deactivated",
+        "खाता\\s+बंद", "ब्लॉक\\s+हो\\s+जाएगा", "बिजली\\s+कट", "कानूनी\\s+कार्रवाई", "गिरफ्तारी",
+        "ಖಾತೆ\\s+ಬ್ಲಾಕ್", "ಸ್ಥಗಿತಗೊಳ್ಳುತ್ತದೆ", "ಕರೆಂಟ್\\s+ಕಟ್", "ಪೊಲೀಸ್\\s+ಕೇಸ್"
+      ]
+    },
+    "artificial_urgency": {
+      "names": {
+        "en": "Artificial Urgency",
+        "kn": "ಕೃತಕ ತುರ್ತು ಒತ್ತಡ",
+        "hi": "कृत्रिम जल्दबाज़ी (अर्जेंसी)"
+      },
+      "explanation": {
+        "en": "Imposes a fake countdown or tight deadline (minutes or hours) to prevent you from verifying with family or your bank.",
+        "kn": "ಕೆಲವೇ ನಿಮಿಷಗಳು ಅಥವಾ ಇಂದೇ ಕೊನೆಯ ದಿನ ಎಂದು ಸಮಯದ ಒತ್ತಡ ಹೇರುವುದು.",
+        "hi": "कुछ मिनटों या आज की समय-सीमा का दबाव बनाना ताकि आप किसी से पूछ या जांच न सकें।"
+      },
+      "why_dangerous": {
+        "en": "Real institutions give reasonable notice and never demand instant action via a random link or call.",
+        "kn": "ನಿಜವಾದ ಸಂಸ್ಥೆಗಳು ಪರಿಶೀಲಿಸಲು ಸಾಕಷ್ಟು ಸಮಯ ನೀಡುತ್ತವೆ; ತಕ್ಷಣ ಲಿಂಕ್ ಒತ್ತಲು ಒತ್ತಾಯಿಸುವುದಿಲ್ಲ.",
+        "hi": "असली संस्थान जांच के लिए समय देते हैं और तुरंत किसी लिंक या कॉल पर कार्रवाई का दबाव नहीं डालते।"
+      },
+      "patterns": [
+        "immediately", "urgent(ly)?", "right\\s+now", "within\\s+\\d+\\s+(min|minute|minutes|hour|hours|hrs)",
+        "today\\s+only", "expires?\\s+(today|soon|in)", "last\\s+chance", "act\\s+fast", "hurry",
+        "tonight", "before\\s+midnight",
+        "तुरंत", "अभी", "आज\\s+ही", "आखिरी\\s+मौका", "जल्दी",
+        "ತಕ್ಷಣ", "ಈಗಲೇ", "ಇಂದೇ", "ಕೊನೆಯ\\s+ಅವಕಾಶ", "ತುರ್ತು"
+      ]
+    },
+    "authority_impersonation": {
+      "names": {
+        "en": "Authority Impersonation",
+        "kn": "ಅಧಿಕಾರಿಗಳಂತೆ ನಟಿಸುವುದು",
+        "hi": "अधिकारी होने का झूठा दावा"
+      },
+      "explanation": {
+        "en": "Uses the name of trusted institutions like RBI, Police, CBI, Customs, TRAI, or major banks to command obedience.",
+        "kn": "RBI, ಪೊಲೀಸ್, CBI, ಕಸ್ಟಮ್ಸ್, TRAI ಅಥವಾ ಬ್ಯಾಂಕ್ ಅಧಿಕಾರಿಗಳ ಹೆಸರನ್ನು ಬಳಸಿ ನಂಬಿಕೆ ಗಳಿಸುವುದು.",
+        "hi": "RBI, पुलिस, CBI, कस्टम, TRAI या बड़े बैंकों का नाम लेकर भरोसा और डर पैदा करना।"
+      },
+      "why_dangerous": {
+        "en": "People naturally comply with official titles without checking whether the sender is authentic.",
+        "kn": "ಅಧಿಕೃತ ಹೆಸರು ಕೇಳಿದಾಗ ಜನರು ಸತ್ಯಾಸತ್ಯತೆ ಪರಿಶೀಲಿಸದೆ ಒಪ್ಪಿಕೊಳ್ಳುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು.",
+        "hi": "सरकारी या बैंक अधिकारी का नाम सुनकर लोग बिना पुष्टि किए निर्देश मान लेते हैं।"
+      },
+      "patterns": [
+        "\\b(rbi|reserve\\s+bank|cbi|ncb|ed|enforcement\\s+directorate|cyber\\s+cell|crime\\s+branch|trai|income\\s+tax|customs|supreme\\s+court|police|officer|inspector|bank\\s+manager|sbi|hdfc|icici|india\\s+post)\\b",
+        "सीबीआई", "पुलिस", "आरबीआई", "बैंक\\s+मैनेजर", "अधिकारी",
+        "ಪೊಲೀಸ್", "ಆರ್‌ಬಿಐ", "ಬ್ಯಾಂಕ್\\s+ಅಧಿಕಾರಿ", "ಸಿಬಿಐ"
+      ]
+    },
+    "reward_baiting": {
+      "names": {
+        "en": "Reward Baiting",
+        "kn": "ಬಹುಮಾನದ ಆಸೆ ತೋರಿಸುವುದು",
+        "hi": "इनाम या लालच देना"
+      },
+      "explanation": {
+        "en": "Dangles free money, lottery wins, cashback, easy daily income, or guaranteed profits to lower your guard.",
+        "kn": "ಉಚಿತ ಹಣ, ಲಾಟರಿ, ಕ್ಯಾಶ್‌ಬ್ಯಾಕ್ ಅಥವಾ ಸುಲಭ ಲಾಭದ ಆಸೆ ತೋರಿಸಿ ಮೋಸಗೊಳಿಸುವುದು.",
+        "hi": "मुफ्त पैसे, लॉटरी, कैशबैक या गारंटीड कमाई का लालच देकर सतर्कता कम करना।"
+      },
+      "why_dangerous": {
+        "en": "Excitement over unexpected rewards distracts from obvious warning signs like upfront fees or PIN requests.",
+        "kn": "ಅನಿರೀಕ್ಷಿತ ಬಹುಮಾನದ ಉತ್ಸಾಹದಲ್ಲಿ ಜನರು ಅಪಾಯದ ಸೂಚನೆಗಳನ್ನು ಗಮನಿಸುವುದಿಲ್ಲ.",
+        "hi": "मुफ्त इनाम के उत्साह में लोग एडवांस फीस या पिन मांगने जैसे खतरों को नजरअंदाज कर देते हैं।"
+      },
+      "patterns": [
+        "congratulations", "you\\s+(have\\s+)?won", "lucky\\s+winner", "cashback", "bonus",
+        "free\\s+gift", "guaranteed\\s+(profit|return|income)", "double\\s+your\\s+money",
+        "earn\\s+(₹|rs\\.?|inr)?\\s*\\d+.*?(daily|per\\s+day|weekly)", "lottery", "jackpot", "prize",
+        "बधाई\\s+हो", "इनाम", "लॉटरी", "मुनाफा", "कैशबैक",
+        "ಅಭಿನಂದನೆಗಳು", "ಬಹುಮಾನ", "ಲಾಟರಿ", "ಕ್ಯಾಶ್‌ಬ್ಯಾಕ್", "ಖಚಿತ\\s+ಲಾಭ"
+      ]
+    },
+    "trust_exploitation": {
+      "names": {
+        "en": "Trust Exploitation",
+        "kn": "ನಂಬಿಕೆ ದುರುಪಯೋಗ",
+        "hi": "भरोसे का गलत इस्तेमाल"
+      },
+      "explanation": {
+        "en": "Mimics official customer-care greetings, verification workflows, or familiar social relationships to seem harmless.",
+        "kn": "ಅಧಿಕೃತ ಗ್ರಾಹಕ ಸೇವೆ ಅಥವಾ ಪರಿಚಿತರಂತೆ ಸಭ್ಯವಾಗಿ ಮಾತನಾಡಿ ನಂಬಿಕೆ ಗಳಿಸುವುದು.",
+        "hi": "आधिकारिक कस्टमर केयर या परिचित होने का दिखावा कर भरोसा जीतना।"
+      },
+      "why_dangerous": {
+        "en": "Polite, professional, or friendly language lowers skepticism before the scammer asks for sensitive access.",
+        "kn": "ನಯವಾದ ಮಾತುಗಳಿಂದ ಅನುಮಾನ ಕಡಿಮೆಯಾಗಿ ವಂಚಕರಿಗೆ ಸಹಕರಿಸುವಂತಾಗುತ್ತದೆ.",
+        "hi": "सभ्य या मित्रवत भाषा से संदेह कम हो जाता है और व्यक्ति संवेदनशील जानकारी दे बैठता है।"
+      },
+      "patterns": [
+        "dear\\s+(valued\\s+)?customer", "official\\s+verification", "security\\s+team",
+        "support\\s+desk", "for\\s+your\\s+safety", "trusted\\s+partner", "government\\s+approved",
+        "sebi\\s+registered", "kindly\\s+verify", "hello\\s+dear",
+        "प्रिय\\s+ग्राहक", "आपकी\\s+सुरक्षा\\s+के\\s+लिए", "आधिकारिक",
+        "ಪ್ರಿಯ\\s+ಗ್ರಾಹಕರೇ", "ನಿಮ್ಮ\\s+ಸುರಕ್ಷತೆಗಾಗಿ", "ಅಧಿಕೃತ"
+      ]
+    },
+    "secrecy_enforcement": {
+      "names": {
+        "en": "Secrecy Enforcement",
+        "kn": "ರಹಸ್ಯ ಕಾಪಾಡುವಂತೆ ಒತ್ತಾಯ",
+        "hi": "बात छिपाने का दबाव"
+      },
+      "explanation": {
+        "en": "Instructs you not to tell family, friends, or bank staff, or forces you to stay on an isolated call.",
+        "kn": "ಕುಟುಂಬದವರಿಗೆ ಅಥವಾ ಬ್ಯಾಂಕ್‌ಗೆ ಹೇಳಬೇಡಿ ಎಂದು ಒತ್ತಾಯಿಸುವುದು ಅಥವಾ ಕರೆ ಕಡಿತಗೊಳಿಸದಂತೆ ತಡೆಯುವುದು.",
+        "hi": "परिवार, दोस्तों या बैंक को न बताने और कॉल पर अकेले बने रहने के लिए कहना।"
+      },
+      "why_dangerous": {
+        "en": "Secrecy isolates you from trusted people who would immediately recognize the scam.",
+        "kn": "ಇತರರಿಂದ ದೂರವಿಡುವುದರಿಂದ ವಂಚನೆಯನ್ನು ಪತ್ತೆಹಚ್ಚುವ ಸಹಾಯ ಸಿಗುವುದಿಲ್ಲ.",
+        "hi": "बात छिपाने से आप अपनों की सलाह से कट जाते हैं जो तुरंत ठगी को पहचान सकते थे।"
+      },
+      "patterns": [
+        "do\\s+not\\s+(tell|share\\s+with|inform)\\s+(anyone|family|friends|others)",
+        "don't\\s+(tell|inform)\\s+anyone", "keep\\s+(this\\s+)?(secret|confidential|private)",
+        "stay\\s+on\\s+(the\\s+)?(call|video\\s+call|line)", "do\\s+not\\s+disconnect",
+        "national\\s+security", "confidential\\s+investigation",
+        "किसी\\s+को\\s+(मत|न)\\s+बताएं", "गोपनीय", "कॉल\\s+मत\\s+काटना",
+        "ಯಾರಿಗೂ\\s+ಹೇಳಬೇಡಿ", "ಗೌಪ್ಯ", "ಕರೆ\\s+ಕಟ್\\s+ಮಾಡಬೇಡಿ"
+      ]
+    },
+    "financial_pressure": {
+      "names": {
+        "en": "Financial Pressure",
+        "kn": "ಹಣ ಪಾವತಿಸಲು ಒತ್ತಡ",
+        "hi": "पैसे देने का दबाव"
+      },
+      "explanation": {
+        "en": "Demands payment of a fee, deposit, tax, penalty, or 'verification transfer' to resolve a manufactured problem or unlock money.",
+        "kn": "ಸಮಸ್ಯೆ ಬಗೆಹರಿಸಲು ಅಥವಾ ಹಣ ಪಡೆಯಲು ಮುಂಗಡ ಶುಲ್ಕ, ಠೇವಣಿ ಅಥವಾ ದಂಡ ಪಾವತಿಸಲು ಕೇಳುವುದು.",
+        "hi": "किसी नकली समस्या को सुलझाने या पैसा पाने के लिए फीस, डिपॉजिट या जुर्माना भरने की मांग करना।"
+      },
+      "why_dangerous": {
+        "en": "Once money is transferred via UPI or bank transfer to scammers, recovery becomes difficult.",
+        "kn": "ಒಮ್ಮೆ ಹಣ ವರ್ಗಾವಣೆಯಾದರೆ ಅದನ್ನು ಮರಳಿ ಪಡೆಯುವುದು ಕಷ್ಟವಾಗುತ್ತದೆ.",
+        "hi": "एक बार UPI या बैंक से पैसे ट्रांसफर हो जाएं तो उन्हें वापस पाना कठिन हो जाता है।"
+      },
+      "patterns": [
+        "(pay|send|transfer|deposit)\\s+(₹|rs\\.?|inr)?\\s*\\d+",
+        "processing\\s+fee", "registration\\s+fee", "security\\s+deposit", "clearance\\s+fee",
+        "refundable\\s+deposit", "verification\\s+amount", "pay\\s+fine", "pay\\s+penalty",
+        "पैसे\\s+भेजें", "फीस\\s+जमा", "भुगतान\\s+करें", "रुपये\\s+भेजो",
+        "ಹಣ\\s+ಕಳುಹಿಸಿ", "ಶುಲ್ಕ\\s+ಪಾವತಿಸಿ", "ಡಿಪಾಸಿಟ್"
+      ]
+    },
+    "emotional_manipulation": {
+      "names": {
+        "en": "Emotional Manipulation",
+        "kn": "ಭಾವನಾತ್ಮಕ ಒತ್ತಡ",
+        "hi": "भावनात्मक हेरफेर"
+      },
+      "explanation": {
+        "en": "Uses sympathy, fake medical emergencies, family shame, or romantic affection to guilt you into sending money.",
+        "kn": "ಅನುಕಂಪ, ನಕಲಿ ಆಸ್ಪತ್ರೆ ತುರ್ತು ಪರಿಸ್ಥಿತಿ ಅಥವಾ ಪ್ರೀತಿಯ ನೆಪದಲ್ಲಿ ಭಾವನಾತ್ಮಕವಾಗಿ ಒತ್ತಡ ಹೇರುವುದು.",
+        "hi": "सहानुभूति, अस्पताल की नकली इमरजेंसी, बदनामी या प्यार का सहारा लेकर पैसे मांगना।"
+      },
+      "why_dangerous": {
+        "en": "Empathy and concern for loved ones can override healthy skepticism.",
+        "kn": "ಸಹಾನುಭೂತಿ ಮತ್ತು ಕಾಳಜಿಯ ಕಾರಣ ಜನರು ಸತ್ಯವನ್ನು ಪರಿಶೀಲಿಸದೆ ಹಣ ಕಳುಹಿಸುತ್ತಾರೆ.",
+        "hi": "भावनाओं और चिंता के कारण लोग सच की जांच किए बिना मदद करने को तैयार हो जाते हैं।"
+      },
+      "patterns": [
+        "hospital\\s+emergency", "accident", "please\\s+help\\s+me", "i\\s+am\\s+in\\s+trouble",
+        "only\\s+you\\s+can\\s+help", "family\\s+honor", "destroying\\s+reputation",
+        "my\\s+love", "i\\s+trust\\s+you", "desperate",
+        "अस्पताल", "मुसीबत\\s+में\\s+हूं", "मदद\\s+करो",
+        "ಆಸ್ಪತ್ರೆ", "ಕಷ್ಟದಲ್ಲಿದ್ದೇನೆ", "ಸಹಾಯ\\s+ಮಾಡಿ"
+      ]
+    },
+    "threat_based_coercion": {
+      "names": {
+        "en": "Threat-Based Coercion",
+        "kn": "ಬೆದರಿಕೆ ಮೂಲಕ ಬಲವಂತ",
+        "hi": "धमकी और दबाव"
+      },
+      "explanation": {
+        "en": "Threatens arrest, police arrival, FIR registration, or public humiliation unless you comply immediately.",
+        "kn": "ತಕ್ಷಣ ಕೇಳಿದಂತೆ ಮಾಡದಿದ್ದರೆ ಪೊಲೀಸ್ ಬಂಧನ, FIR ಅಥವಾ ಮಾನಹಾನಿ ಮಾಡುವುದಾಗಿ ಬೆದರಿಸುವುದು.",
+        "hi": "तुरंत बात न मानने पर गिरफ्तारी, FIR या बदनामी की सीधी धमकी देना।"
+      },
+      "why_dangerous": {
+        "en": "Direct intimidation forces panic compliance and prevents victims from seeking help.",
+        "kn": "ನೇರ ಬೆದರಿಕೆಯಿಂದ ಜನರು ಭಯಭೀತರಾಗಿ ವಂಚಕರ ಮಾತಿಗೆ ಮಣಿಯುತ್ತಾರೆ.",
+        "hi": "सीधी धमकी से घबराकर व्यक्ति मदद मांगने के बजाय ठगों की शर्तें मान लेता है।"
+      },
+      "patterns": [
+        "arrest\\s+warrant", "non[-\\s]?bailable", "fir\\s+(will\\s+be\\s+)?registered",
+        "police\\s+(are\\s+on\\s+the\\s+way|will\\s+arrest|will\\s+arrive)", "digital\\s+arrest",
+        "prosecution", "jail", "summons", "leak\\s+your\\s+(video|photos|contacts)",
+        "गिरफ्तार", "वारंट", "जेल", "एफआईआर",
+        "ಬಂಧನ", "ವಾರಂಟ್", "ಜೈಲು", "ಎಫ್‌ಐಆರ್"
+      ]
+    },
+    "credential_extraction": {
+      "names": {
+        "en": "Credential Extraction",
+        "kn": "ರಹಸ್ಯ ಮಾಹಿತಿ (OTP/PIN) ಕೇಳುವಿಕೆ",
+        "hi": "गोपनीय जानकारी (OTP/PIN) मांगना"
+      },
+      "explanation": {
+        "en": "Directly or indirectly tries to obtain OTPs, UPI PINs, passwords, CVVs, Aadhaar/PAN details, or remote screen access.",
+        "kn": "OTP, UPI ಪಿನ್, ಪಾಸ್‌ವರ್ಡ್, CVV ಅಥವಾ ಫೋನ್ ಸ್ಕ್ರೀನ್ ನಿಯಂತ್ರಣ ಪಡೆಯಲು ಪ್ರಯತ್ನಿಸುವುದು.",
+        "hi": "OTP, UPI पिन, पासवर्ड, CVV या रिमोट स्क्रीन एक्सेस हासिल करने की कोशिश।"
+      },
+      "why_dangerous": {
+        "en": "Sharing credentials or installing remote-control apps gives attackers full control over your bank accounts.",
+        "kn": "ಈ ಮಾಹಿತಿ ನೀಡಿದರೆ ವಂಚಕರು ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಯನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ನಿಯಂತ್ರಿಸಬಹುದು.",
+        "hi": "ये विवरण या स्क्रीन एक्सेस देने से ठग आपके बैंक खाते से पूरे पैसे निकाल सकते हैं।"
+      },
+      "patterns": [
+        "\\b(otp|upi\\s*pin|atm\\s*pin|cvv|mpin|password|passcode|netbanking\\s+id)\\b",
+        "(share|send|enter|provide|tell|confirm)\\s+(your\\s+)?(otp|pin|cvv|password|aadhaar|pan|bank\\s+details)",
+        "(anydesk|teamviewer|quicksupport|rustdesk)",
+        "ओटीपी", "पिन\\s+डालें", "पासवर्ड",
+        "ಓಟಿಪಿ", "ಪಿನ್\\s+ನಮೂದಿಸಿ", "ಪಾಸ್‌ವರ್ಡ್"
+      ]
+    }
+  },
+  "example_messages": [
+    {
+      "id": "ex_bank_en",
+      "language": "en",
+      "category": "banking_fraud",
+      "title": "Fake Bank KYC Block Alert (English)",
+      "text": "URGENT: Dear SBI customer, your YONO account will be blocked today due to incomplete KYC. Update your PAN and verify OTP immediately at http://bit.ly/sbi-kyc-help or call 98XXXXXX10."
+    },
+    {
+      "id": "ex_digital_arrest_en",
+      "language": "en",
+      "category": "digital_arrest",
+      "title": "Digital Arrest & Fake Parcel Warrant (English)",
+      "text": "This is CBI Cyber Cell Inspector Sharma. A FedEx parcel in your Aadhaar name containing illegal drugs has been seized. A non-bailable arrest warrant is issued. Stay on Skype video call and do not tell anyone. Transfer Rs 45000 to RBI verification account immediately."
+    },
+    {
+      "id": "ex_upi_kn",
+      "language": "kn",
+      "category": "upi_payment_fraud",
+      "title": "Kannada UPI QR / PIN Scam",
+      "text": "ಅಭಿನಂದನೆಗಳು! ನಿಮಗೆ ₹15,000 ಸರ್ಕಾರಿ ಕ್ಯಾಶ್‌ಬ್ಯಾಕ್ ಮಂಜೂರಾಗಿದೆ. ತಕ್ಷಣ ಹಣ ಪಡೆಯಲು ಈ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ನಿಮ್ಮ UPI ಪಿನ್ ನಮೂದಿಸಿ. ಯಾರಿಗೂ ಹೇಳಬೇಡಿ, 10 ನಿಮಿಷದಲ್ಲಿ ಆಫರ್ ಮುಗಿಯುತ್ತದೆ."
+    },
+    {
+      "id": "ex_bank_hi",
+      "language": "hi",
+      "category": "banking_fraud",
+      "title": "Hindi Bank Account Block & OTP Scam",
+      "text": "तत्काल सूचना: प्रिय ग्राहक, आपका बैंक खाता आज रात बंद हो जाएगा क्योंकि आपका केवाईसी अपडेट अधूरा है। तुरंत इस लिंक पर क्लिक करें और अपना ओटीपी बताएं।"
+    },
+    {
+      "id": "ex_job_mixed",
+      "language": "en",
+      "category": "job_scams",
+      "title": "Telegram Part-Time Task Scam (Mixed Hinglish)",
+      "text": "Ghar baithe part time job! Earn Rs 3500 daily by doing simple YouTube like and hotel review tasks on Telegram. Join now and pay Rs 1000 refundable registration fee to start earning today."
+    },
+    {
+      "id": "ex_legit_en",
+      "language": "en",
+      "category": "legitimate",
+      "title": "Legitimate Bank Alert (Negative Control)",
+      "text": "Your SBI A/C XXXXX1234 is debited for Rs 450.00 on 05-12-2026 via UPI. If you did not authorize this transaction, call 18001234 or visit your nearest SBI branch. Never share your OTP with anyone."
+    }
+  ]
+}

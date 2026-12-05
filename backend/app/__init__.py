@@ -1,0 +1,2 @@
+"""ScamSense AI Backend Package."""
+

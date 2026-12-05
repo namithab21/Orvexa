@@ -1,0 +1,7 @@
+# Optional local AI / ML dependencies (only install if your Python version & hardware support them)
+# ScamSense AI runs fully without these using its deterministic multilingual NLP engine.
+transformers>=4.46.0
+torch>=2.5.0
+sentence-transformers>=3.3.0
+pytesseract>=0.3.13
+
