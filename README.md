@@ -1,8 +1,8 @@
-# ScamSense AI
+# Orvexa
 
 **Tagline:** *Detect. Understand. Protect.*
 
-ScamSense AI is a multilingual fraud intelligence and interactive voice-based safety assistant built to help ordinary smartphone users, elders, students, and small business owners detect suspicious communication, decode psychological manipulation tactics, and take safe action in **English**, **Kannada (ಕನ್ನಡ)**, and **Hindi (हिन्दी)**.
+Orvexa is a mobile-first multilingual fraud intelligence and interactive voice-based safety assistant built to help ordinary smartphone users, elders, students, and small business owners detect suspicious communication, decode psychological manipulation tactics, and take safe action in **English**, **Kannada (ಕನ್ನಡ)**, and **Hindi (हिन्दी)**.
 
 > **"Don't just detect the scam. Decode the manipulation."**
 
@@ -18,7 +18,7 @@ ScamSense AI is a multilingual fraud intelligence and interactive voice-based sa
 - **10 Psychological Manipulation Tactics**: Fear induction, artificial urgency, authority impersonation, reward baiting, trust exploitation, secrecy enforcement, financial pressure, emotional manipulation, threat-based coercion, and credential extraction — each backed by verbatim evidence from the message.
 - **Explainable Risk Assessment**: Transparent risk score (`0–100`), documented point factors, `LOW` / `SUSPICIOUS` / `HIGH RISK` / `CRITICAL` classifications, and explicit verification limitations.
 - **Voice-First Safety Guidance**: "Listen to Safety Advice" button with Play/Pause/Stop controls using browser `SpeechSynthesis` (`en-IN`, `kn-IN`, `hi-IN`) and graceful fallback to readable text.
-- **Talk to ScamSense Assistant**: Context-aware safety assistant with 8 grounded workflows (including emergency `1930` / `cybercrime.gov.in` guidance when OTPs are shared, malicious APKs installed, or money transferred).
+- **Talk to Orvexa Assistant**: Context-aware safety assistant with 8 grounded workflows (including emergency `1930` / `cybercrime.gov.in` guidance when OTPs are shared, malicious APKs installed, or money transferred).
 - **Real Dashboard & Privacy-First Persistence**: SQLite-backed history and Recharts analytics computed strictly from saved records (attractive empty state for new users, automatic OTP/account masking, no raw image/audio file retention).
 - **PDF Export**: Export full analysis reports locally via `jsPDF`.
 
@@ -126,6 +126,20 @@ cd frontend
 npm test
 npm run build
 ```
+
+---
+
+## Deploying to Vercel
+
+Orvexa is pre-configured for full-stack Vercel deployment (React/Vite static frontend + Python FastAPI serverless backend via [vercel.json](vercel.json) and [api/index.py](api/index.py)):
+
+1. Install Vercel CLI (`npm i -g vercel`) or connect this Git repository in the [Vercel Dashboard](https://vercel.com/new).
+2. Run `vercel` (or `vercel --prod`) from the project root `Orvexa/`.
+3. Vercel automatically:
+   - Installs root Python dependencies (`requirements.txt`) for `/api/*`
+   - Builds the Vite frontend (`frontend/dist`)
+   - Routes `/api/*` and `/docs` to the FastAPI serverless handler over HTTPS
+   - Uses `/tmp/orvexa.db` automatically when `VERCEL=1` is detected.
 
 ---
 
