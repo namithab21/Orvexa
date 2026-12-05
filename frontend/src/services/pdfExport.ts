@@ -22,7 +22,7 @@ export function exportAnalysisToPdf(analysis: FraudAnalysisResponse): void {
     }
   };
 
-  addLine('ScamSense AI — Fraud & Manipulation Analysis Report', 16, true, 22);
+  addLine('Orvexa — Fraud & Manipulation Analysis Report', 16, true, 22);
   addLine(`Generated: ${new Date(analysis.created_at).toLocaleString()} | ID: ${analysis.analysis_id}`, 9, false, 16);
   y += 6;
 
@@ -65,6 +65,6 @@ export function exportAnalysisToPdf(analysis: FraudAnalysisResponse): void {
     addLine(`* ${lim}`, 9, false, 13);
   }
 
-  doc.save(`scamsense-report-${analysis.analysis_id.slice(0, 8)}.pdf`);
+  doc.save(`orvexa-report-${analysis.analysis_id.slice(0, 8)}.pdf`);
 }
 

@@ -12,7 +12,7 @@ const DashboardPage = lazy(() => import('./pages/DashboardPage').then((m) => ({ 
 const PageLoader: React.FC = () => (
   <div className="flex items-center justify-center py-24 gap-2 text-sm text-[var(--text-secondary)]">
     <Loader2 className="h-5 w-5 animate-spin text-emerald-400" />
-    <span>Loading ScamSense AI...</span>
+    <span>Loading Orvexa...</span>
   </div>
 );
 

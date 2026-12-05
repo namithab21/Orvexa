@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, Moon, PhoneCall, Sun, X } from 'lucide-react';
-import { ScamSenseLogo } from '../components/Logo';
+import { OrvexaLogo } from '../components/Logo';
 import { UI_LABELS, useApp } from '../contexts/AppContext';
 import type { LanguageCode } from '../types/api';
 
@@ -18,22 +18,22 @@ export const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }
   ];
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded-lg px-3 py-2 text-sm font-medium transition ${
+    `rounded-lg px-3 py-2.5 text-sm font-medium transition min-h-[44px] inline-flex items-center ${
       isActive
-        ? 'bg-emerald-500/15 text-emerald-400'
-        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-slate-800/40'
+        ? 'bg-emerald-500/15 text-emerald-500 font-semibold'
+        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
     }`;
 
   return (
-    <div className="min-h-screen flex flex-col cyber-grid-bg">
+    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-          <Link to="/" className="flex items-center gap-2.5">
-            <ScamSenseLogo size={34} />
-            <div>
-              <div className="text-base font-bold tracking-tight leading-none">{labels.brand}</div>
-              <div className="text-[11px] text-emerald-400 font-medium">{labels.tagline}</div>
+      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
+          <Link to="/" className="flex items-center gap-2.5 min-w-0" onClick={() => setMobileOpen(false)}>
+            <OrvexaLogo size={32} />
+            <div className="min-w-0">
+              <div className="text-base font-bold tracking-tight leading-tight truncate">{labels.brand}</div>
+              <div className="text-[11px] text-emerald-500 font-medium truncate">{labels.tagline}</div>
             </div>
           </Link>
 
@@ -46,17 +46,17 @@ export const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }
             ))}
           </nav>
 
-          {/* Right Controls: Language & Theme */}
-          <div className="hidden md:flex items-center gap-2">
-            <div className="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-0.5">
+          {/* Desktop Controls */}
+          <div className="hidden md:flex items-center gap-2 shrink-0">
+            <div className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-0.5">
               {(['en', 'kn', 'hi'] as LanguageCode[]).map((code) => (
                 <button
                   key={code}
                   type="button"
                   onClick={() => setLanguage(code)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
+                  className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                     language === code
-                      ? 'bg-emerald-500 text-slate-950 font-semibold'
+                      ? 'bg-emerald-600 text-white font-semibold'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -69,27 +69,38 @@ export const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            type="button"
-            className="md:hidden rounded-lg border border-[var(--border-subtle)] p-2"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          {/* Mobile Compact Controls */}
+          <div className="flex md:hidden items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center text-[var(--text-secondary)]"
+            >
+              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+            <button
+              type="button"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="md:hidden border-t border-[var(--border-subtle)] px-4 py-3 space-y-3 bg-[var(--bg-secondary)]">
-            <nav className="flex flex-col gap-1">
+          <div className="md:hidden border-t border-[var(--border-subtle)] px-4 py-3 space-y-3 bg-[var(--bg-surface)]">
+            <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
               {navItems.map((item) => (
                 <NavLink
                   key={item.to}
@@ -102,54 +113,52 @@ export const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }
                 </NavLink>
               ))}
             </nav>
-            <div className="flex items-center justify-between pt-2 border-t border-[var(--border-subtle)]">
+            <div className="flex items-center justify-between pt-3 border-t border-[var(--border-subtle)]">
+              <span className="text-xs text-[var(--text-secondary)] font-medium">Language</span>
               <div className="flex gap-1">
                 {(['en', 'kn', 'hi'] as LanguageCode[]).map((code) => (
                   <button
                     key={code}
                     type="button"
                     onClick={() => setLanguage(code)}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-medium ${
-                      language === code ? 'bg-emerald-500 text-slate-950' : 'text-[var(--text-secondary)]'
+                    className={`rounded-lg px-3 py-2 min-h-[40px] text-xs font-medium ${
+                      language === code
+                        ? 'bg-emerald-600 text-white font-semibold'
+                        : 'border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]'
                     }`}
                   >
                     {code === 'en' ? 'EN' : code === 'kn' ? 'ಕನ್ನಡ' : 'हिन्दी'}
                   </button>
                 ))}
               </div>
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 text-xs"
-              >
-                {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
-              </button>
             </div>
           </div>
         )}
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+      <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 sm:py-8 min-w-0">
         {children}
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/70 py-6">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[var(--text-secondary)]">
+      <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-5">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[var(--text-secondary)]">
           <div className="flex items-center gap-2">
-            <ScamSenseLogo size={22} />
+            <OrvexaLogo size={20} />
             <span>
-              <strong className="text-[var(--text-primary)]">ScamSense AI</strong> — Privacy-first Multilingual Fraud Intelligence.
+              <strong className="text-[var(--text-primary)]">Orvexa</strong> — Privacy-first Multilingual Fraud Intelligence.
             </span>
           </div>
-          <div className="flex items-center gap-2 text-emerald-400 font-medium">
-            <PhoneCall className="h-3.5 w-3.5" />
+          <a
+            href="tel:1930"
+            className="inline-flex items-center gap-2 text-emerald-500 font-semibold hover:underline"
+          >
+            <PhoneCall className="h-3.5 w-3.5 shrink-0" />
             <span>{labels.helplineLabel}</span>
-          </div>
+          </a>
         </div>
       </footer>
     </div>
   );
 };
-

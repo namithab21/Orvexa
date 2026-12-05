@@ -17,38 +17,38 @@ const AppContext = createContext<AppContextValue | undefined>(undefined);
 
 export const UI_LABELS: Record<LanguageCode, Record<string, string>> = {
   en: {
-    brand: 'ScamSense AI',
+    brand: 'Orvexa',
     tagline: 'Detect. Understand. Protect.',
     navHome: 'Home',
     navAnalyze: 'Analyze',
-    navAssistant: 'Talk to ScamSense',
+    navAssistant: 'Talk to Orvexa',
     navDashboard: 'Dashboard',
     analyzeCta: 'Analyze a Message',
-    talkCta: 'Talk to ScamSense',
+    talkCta: 'Talk to Orvexa',
     listenBtn: 'Listen to Safety Advice',
     helplineLabel: 'India Cyber Crime Helpline: 1930 | cybercrime.gov.in',
   },
   kn: {
-    brand: 'ScamSense AI',
+    brand: 'Orvexa',
     tagline: 'ಗುರುತಿಸಿ. ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ರಕ್ಷಿಸಿ.',
     navHome: 'ಮುಖಪುಟ',
     navAnalyze: 'ಪರಿಶೀಲಿಸಿ',
-    navAssistant: 'ScamSense ಜೊತೆ ಮಾತನಾಡಿ',
+    navAssistant: 'Orvexa ಜೊತೆ ಮಾತನಾಡಿ',
     navDashboard: 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
     analyzeCta: 'ಸಂದೇಶ ಪರಿಶೀಲಿಸಿ',
-    talkCta: 'ScamSense ಜೊತೆ ಮಾತನಾಡಿ',
+    talkCta: 'Orvexa ಜೊತೆ ಮಾತನಾಡಿ',
     listenBtn: 'ಸುರಕ್ಷತಾ ಸಲಹೆ ಕೇಳಿ',
     helplineLabel: 'ಭಾರತ ಸೈಬರ್ ಸಹಾಯವಾಣಿ: 1930 | cybercrime.gov.in',
   },
   hi: {
-    brand: 'ScamSense AI',
+    brand: 'Orvexa',
     tagline: 'पहचानें। समझें। सुरक्षित रहें।',
     navHome: 'होम',
     navAnalyze: 'जांचें',
-    navAssistant: 'ScamSense से बात करें',
+    navAssistant: 'Orvexa से बात करें',
     navDashboard: 'डैशबोर्ड',
     analyzeCta: 'संदेश की जांच करें',
-    talkCta: 'ScamSense से बात करें',
+    talkCta: 'Orvexa से बात करें',
     listenBtn: 'सुरक्षा सलाह सुनें',
     helplineLabel: 'भारत साइबर हेल्पलाइन: 1930 | cybercrime.gov.in',
   },
@@ -71,7 +71,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setVoiceEnabledState(prefs.voice_enabled);
       })
       .catch(() => {
-        // Offline / backend starting fallback uses defaults
+        // Offline fallback uses defaults
       });
     return () => {
       mounted = false;
@@ -142,4 +142,3 @@ export function useApp(): AppContextValue {
   }
   return ctx;
 }
-

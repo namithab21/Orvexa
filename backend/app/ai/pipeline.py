@@ -56,7 +56,7 @@ def run_fraud_analysis(
         enriched = ollama.generate_safe_explanation(
             text,
             system_context=(
-                f"You are ScamSense AI. Category: {classification.primary_category_label}. "
+                f"You are Orvexa. Category: {classification.primary_category_label}. "
                 f"Risk: {risk.risk_level}. Explain clearly in {lang} why this may be risky."
             ),
         )

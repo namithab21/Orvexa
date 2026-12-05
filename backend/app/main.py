@@ -25,7 +25,7 @@ def create_app() -> FastAPI:
     settings = get_settings()
 
     app = FastAPI(
-        title="ScamSense AI API",
+        title="Orvexa API",
         description=(
             "Multilingual Fraud Intelligence & Interactive Voice-Based Safety Assistant. "
             "Detects fraud categories, decodes psychological manipulation tactics, and provides "
@@ -58,7 +58,7 @@ def create_app() -> FastAPI:
     @app.get("/")
     def root() -> dict:
         return {
-            "service": "ScamSense AI",
+            "service": "Orvexa",
             "tagline": "Detect. Understand. Protect.",
             "docs_url": "/docs",
             "health_url": "/api/health",

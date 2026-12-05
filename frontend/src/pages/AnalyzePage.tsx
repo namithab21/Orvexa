@@ -44,7 +44,7 @@ export const AnalyzePage: React.FC = () => {
   const [audioMeta, setAudioMeta] = useState<AudioAnalysisResponse | null>(null);
   const [isListening, setIsListening] = useState(false);
 
-  // Shared analysis & error state
+  // Shared state
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [result, setResult] = useState<FraudAnalysisResponse | null>(latestAnalysis);
@@ -103,7 +103,7 @@ export const AnalyzePage: React.FC = () => {
       const clip = await navigator.clipboard.readText();
       if (clip) setTextInput(clip);
     } catch {
-      setErrorMsg('Clipboard access is blocked by browser permissions. Please paste using Ctrl+V.');
+      setErrorMsg('Clipboard access is blocked by browser permissions. Please paste manually.');
     }
   };
 
@@ -111,7 +111,11 @@ export const AnalyzePage: React.FC = () => {
     setErrorMsg(null);
     setOcrStatusMsg(null);
     const lower = file.name.toLowerCase();
-    if (!ALLOWED_IMG_EXT.some((ext) => lower.endsWith(ext))) {
+    const validType =
+      ALLOWED_IMG_EXT.some((ext) => lower.endsWith(ext)) ||
+      ['image/jpeg', 'image/png', 'image/webp'].includes(file.type.toLowerCase());
+
+    if (!validType) {
       setErrorMsg('Invalid image file type. Allowed formats: JPG, JPEG, PNG, WEBP.');
       return;
     }
@@ -126,16 +130,30 @@ export const AnalyzePage: React.FC = () => {
     setImagePreviewUrl(preview);
     setOcrText('');
     setOcrProgress(5);
-    setOcrStatusMsg('Extracting text from screenshot locally via Tesseract OCR...');
+    setOcrStatusMsg('Extracting text locally from screenshot...');
+
+    const ocrLang = language === 'kn' ? 'eng+kan' : language === 'hi' ? 'eng+hin' : 'eng';
 
     try {
-      const worker = await createWorker('eng', 1, {
-        logger: (m) => {
-          if (m.status === 'recognizing text' && typeof m.progress === 'number') {
-            setOcrProgress(Math.max(10, Math.round(m.progress * 100)));
-          }
-        },
-      });
+      let worker;
+      try {
+        worker = await createWorker(ocrLang, 1, {
+          logger: (m) => {
+            if (m.status === 'recognizing text' && typeof m.progress === 'number') {
+              setOcrProgress(Math.max(10, Math.round(m.progress * 100)));
+            }
+          },
+        });
+      } catch {
+        // Fallback to English-only tessdata if regional language pack fails to load
+        worker = await createWorker('eng', 1, {
+          logger: (m) => {
+            if (m.status === 'recognizing text' && typeof m.progress === 'number') {
+              setOcrProgress(Math.max(10, Math.round(m.progress * 100)));
+            }
+          },
+        });
+      }
       const { data } = await worker.recognize(file);
       await worker.terminate();
       const extracted = (data.text || '').trim();
@@ -143,12 +161,12 @@ export const AnalyzePage: React.FC = () => {
       setOcrProgress(null);
       setOcrStatusMsg(
         extracted
-          ? 'Text extracted! Review or edit the text below before running fraud analysis.'
+          ? 'Text extracted! Review or edit the text below before analyzing.'
           : 'OCR completed but could not read clear text. Please type the message text manually.',
       );
     } catch {
       setOcrProgress(null);
-      setOcrStatusMsg('Automatic OCR could not run offline (language data unavailable). You can type the screenshot text below.');
+      setOcrStatusMsg('Automatic OCR could not run offline. Please type the screenshot text below.');
     }
   };
 
@@ -178,7 +196,9 @@ export const AnalyzePage: React.FC = () => {
     setErrorMsg(null);
     setAudioMeta(null);
     const lower = file.name.toLowerCase();
-    if (!ALLOWED_AUDIO_EXT.some((ext) => lower.endsWith(ext))) {
+    const validAudio =
+      ALLOWED_AUDIO_EXT.some((ext) => lower.endsWith(ext)) || file.type.startsWith('audio/');
+    if (!validAudio) {
       setErrorMsg('Invalid audio file type. Allowed: WAV, MP3, OGG, WEBM, M4A.');
       return;
     }
@@ -227,8 +247,8 @@ export const AnalyzePage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-2">
+    <div className="space-y-6 min-w-0">
+      <div className="space-y-1.5">
         <h1 className="text-2xl font-bold sm:text-3xl">Fraud & Manipulation Analyzer</h1>
         <p className="text-sm text-[var(--text-secondary)]">
           Submit a suspicious SMS, WhatsApp message, screenshot, or call recording transcript to decode
@@ -237,12 +257,12 @@ export const AnalyzePage: React.FC = () => {
       </div>
 
       {/* Input Mode Tabs */}
-      <div className="glass-card rounded-2xl p-6 space-y-6">
-        <div className="flex flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-4">
+      <div className="surface-card rounded-xl p-4 sm:p-6 space-y-5 min-w-0">
+        <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-4">
           {[
-            { id: 'text' as InputTab, label: 'Text Message', icon: FileText },
-            { id: 'image' as InputTab, label: 'Screenshot OCR', icon: ImageIcon },
-            { id: 'audio' as InputTab, label: 'Voice Recording', icon: FileAudio },
+            { id: 'text' as InputTab, label: 'Text', fullLabel: 'Text Message', icon: FileText },
+            { id: 'image' as InputTab, label: 'Screenshot', fullLabel: 'Screenshot OCR', icon: ImageIcon },
+            { id: 'audio' as InputTab, label: 'Audio', fullLabel: 'Voice Recording', icon: FileAudio },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -251,14 +271,15 @@ export const AnalyzePage: React.FC = () => {
                 setActiveTab(tab.id);
                 setErrorMsg(null);
               }}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 min-h-[44px] text-xs sm:text-sm font-medium transition cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-emerald-500 text-slate-950 font-semibold'
-                  : 'border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  ? 'bg-emerald-600 text-white font-semibold'
+                  : 'elevated-well text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
-              <tab.icon className="h-4 w-4" />
-              <span>{tab.label}</span>
+              <tab.icon className="h-4 w-4 shrink-0" />
+              <span className="sm:hidden">{tab.label}</span>
+              <span className="hidden sm:inline">{tab.fullLabel}</span>
             </button>
           ))}
         </div>
@@ -266,14 +287,14 @@ export const AnalyzePage: React.FC = () => {
         {/* TAB 1: TEXT INPUT */}
         {activeTab === 'text' && (
           <form onSubmit={handleAnalyzeText} className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <label htmlFor="fraud-text-input" className="text-sm font-medium">
                 Suspicious Message (English, ಕನ್ನಡ, हिन्दी, or Mixed)
               </label>
               <button
                 type="button"
                 onClick={handlePasteClipboard}
-                className="text-xs font-medium text-sky-400 hover:text-sky-300 cursor-pointer"
+                className="text-xs font-semibold text-emerald-500 hover:underline cursor-pointer py-1"
               >
                 Paste from Clipboard
               </button>
@@ -286,10 +307,10 @@ export const AnalyzePage: React.FC = () => {
               value={textInput}
               onChange={(e) => setTextInput(e.target.value)}
               placeholder="Paste the SMS, WhatsApp message, email, or call transcript here..."
-              className="w-full rounded-xl border border-[var(--border-subtle)] bg-slate-950/60 p-4 text-sm text-[var(--text-primary)] placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-xl elevated-well p-3.5 text-base sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-emerald-500 focus:outline-none"
             />
 
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <span className="text-xs text-[var(--text-secondary)] tabular-nums">
                 {textInput.length} / 10,000 characters
               </span>
@@ -297,18 +318,17 @@ export const AnalyzePage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-2.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 min-h-[46px] text-sm font-bold text-white hover:bg-emerald-500 disabled:opacity-50 cursor-pointer w-full sm:w-auto"
               >
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                 <span>{loading ? 'Analyzing...' : 'Analyze Message'}</span>
               </button>
             </div>
 
-            {/* Example Messages */}
             {examples.length > 0 && (
               <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
                 <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                  Try Sample Messages (Including Legitimate Control)
+                  Sample Messages (Including Legitimate Control)
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {examples.map((ex) => (
@@ -316,7 +336,7 @@ export const AnalyzePage: React.FC = () => {
                       key={ex.id}
                       type="button"
                       onClick={() => setTextInput(ex.text)}
-                      className="rounded-lg border border-[var(--border-subtle)] bg-slate-900/50 px-3 py-1.5 text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 cursor-pointer text-left"
+                      className="rounded-lg elevated-well px-3 py-2 min-h-[38px] text-xs hover:border-emerald-500/50 cursor-pointer text-left"
                     >
                       {ex.title}
                     </button>
@@ -337,18 +357,16 @@ export const AnalyzePage: React.FC = () => {
                 const file = e.dataTransfer.files?.[0];
                 if (file) processSelectedImage(file);
               }}
-              className="flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[var(--border-subtle)] bg-slate-950/40 p-8 text-center hover:border-emerald-500/50 transition cursor-pointer"
+              className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-8 text-center hover:border-emerald-500/60 transition cursor-pointer"
             >
-              <Upload className="h-8 w-8 text-emerald-400" />
-              <div className="text-sm font-medium">
-                Drag & drop a screenshot here, or click to browse
-              </div>
+              <Upload className="h-8 w-8 text-emerald-500" />
+              <div className="text-sm font-medium">Tap to choose or drag & drop a screenshot</div>
               <div className="text-xs text-[var(--text-secondary)]">
-                Supports JPG, JPEG, PNG, WEBP up to 10 MB · Processed locally via Tesseract.js
+                JPG, JPEG, PNG, WEBP up to 10 MB · Local Tesseract OCR
               </div>
               <input
                 type="file"
-                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                accept="image/*,.jpg,.jpeg,.png,.webp"
                 className="hidden"
                 onChange={(e) => {
                   const file = e.target.files?.[0];
@@ -359,52 +377,52 @@ export const AnalyzePage: React.FC = () => {
 
             {ocrProgress !== null && (
               <div className="space-y-1.5">
-                <div className="flex justify-between text-xs text-sky-300">
+                <div className="flex justify-between text-xs text-sky-500 font-medium">
                   <span>{ocrStatusMsg}</span>
                   <span>{ocrProgress}%</span>
                 </div>
-                <div className="h-2 w-full rounded-full bg-slate-800 overflow-hidden">
-                  <div className="h-full bg-sky-400 transition-all" style={{ width: `${ocrProgress}%` }} />
+                <div className="h-2 w-full rounded-full bg-[var(--bg-elevated)] overflow-hidden">
+                  <div className="h-full bg-sky-500 transition-all" style={{ width: `${ocrProgress}%` }} />
                 </div>
               </div>
             )}
 
             {ocrProgress === null && ocrStatusMsg && (
-              <p className="text-xs text-sky-300">{ocrStatusMsg}</p>
+              <p className="text-xs text-sky-500 font-medium">{ocrStatusMsg}</p>
             )}
 
             {imagePreviewUrl && (
               <div className="grid gap-4 md:grid-cols-2">
-                <div className="space-y-2">
-                  <div className="text-xs font-semibold text-[var(--text-secondary)]">
-                    Screenshot Preview ({imageFile?.name})
+                <div className="space-y-2 min-w-0">
+                  <div className="text-xs font-semibold text-[var(--text-secondary)] truncate">
+                    Preview: {imageFile?.name}
                   </div>
                   <img
                     src={imagePreviewUrl}
                     alt="Uploaded suspicious screenshot preview"
-                    className="max-h-64 w-full rounded-xl border border-[var(--border-subtle)] object-contain bg-slate-950"
+                    className="max-h-64 w-full rounded-xl border border-[var(--border-subtle)] object-contain bg-black/20"
                   />
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-2 min-w-0">
                   <label htmlFor="ocr-edit-box" className="text-xs font-semibold text-[var(--text-secondary)]">
-                    Extracted Text (Review & Edit Before Analysis)
+                    Extracted Text (Review & Edit)
                   </label>
                   <textarea
                     id="ocr-edit-box"
-                    rows={8}
+                    rows={7}
                     value={ocrText}
                     onChange={(e) => setOcrText(e.target.value)}
-                    placeholder="Extracted text appears here. You can correct any OCR typos..."
-                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-slate-950/60 p-3 text-sm focus:border-emerald-500 focus:outline-none"
+                    placeholder="Extracted text appears here. Correct any OCR typos before analyzing..."
+                    className="w-full rounded-xl elevated-well p-3 text-base sm:text-sm focus:border-emerald-500 focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={handleAnalyzeImage}
                     disabled={loading}
-                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 min-h-[46px] text-sm font-bold text-white hover:bg-emerald-500 disabled:opacity-50 cursor-pointer w-full sm:w-auto"
                   >
                     {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-                    <span>Analyze Extracted Screenshot Text</span>
+                    <span>Analyze Screenshot Text</span>
                   </button>
                 </div>
               </div>
@@ -415,15 +433,15 @@ export const AnalyzePage: React.FC = () => {
         {/* TAB 3: AUDIO UPLOAD */}
         {activeTab === 'audio' && (
           <div className="space-y-4">
-            <label className="flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[var(--border-subtle)] bg-slate-950/40 p-8 text-center hover:border-sky-500/50 transition cursor-pointer">
-              <FileAudio className="h-8 w-8 text-sky-400" />
-              <div className="text-sm font-medium">Upload suspicious voice recording</div>
+            <label className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-8 text-center hover:border-sky-500/60 transition cursor-pointer">
+              <FileAudio className="h-8 w-8 text-sky-500" />
+              <div className="text-sm font-medium">Tap to upload a suspicious voice recording</div>
               <div className="text-xs text-[var(--text-secondary)]">
-                Supports WAV, MP3, OGG, WEBM, M4A up to 15 MB · Safe offline inspection (no fake interception)
+                WAV, MP3, OGG, WEBM, M4A up to 15 MB · Safe offline inspection
               </div>
               <input
                 type="file"
-                accept=".wav,.mp3,.ogg,.webm,.m4a,audio/*"
+                accept="audio/*,.wav,.mp3,.ogg,.webm,.m4a"
                 className="hidden"
                 onChange={(e) => {
                   const file = e.target.files?.[0];
@@ -433,15 +451,15 @@ export const AnalyzePage: React.FC = () => {
             </label>
 
             {audioFile && (
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-slate-950/50 p-4 space-y-3">
+              <div className="rounded-xl elevated-well p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-emerald-300">Selected: {audioFile.name}</span>
+                  <span className="font-semibold text-emerald-500 break-all">Selected: {audioFile.name}</span>
                   <span className="text-[var(--text-secondary)]">
                     Size: {(audioFile.size / 1024).toFixed(1)} KB
                   </span>
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <label htmlFor="audio-transcript-box" className="text-xs font-medium text-[var(--text-secondary)]">
                       Call / Voice Note Transcript
@@ -450,10 +468,10 @@ export const AnalyzePage: React.FC = () => {
                       type="button"
                       onClick={handleDictateTranscript}
                       disabled={!sttSupported}
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 min-h-[38px] text-xs font-medium cursor-pointer ${
                         sttSupported
-                          ? 'border border-sky-500/40 bg-sky-500/10 text-sky-300 hover:bg-sky-500/20'
-                          : 'border border-slate-700 text-slate-500 cursor-not-allowed'
+                          ? 'border border-sky-500/40 bg-sky-500/10 text-sky-500 hover:bg-sky-500/20'
+                          : 'border border-[var(--border-subtle)] text-[var(--text-secondary)] opacity-60 cursor-not-allowed'
                       }`}
                     >
                       {sttSupported ? <Mic className="h-3.5 w-3.5" /> : <MicOff className="h-3.5 w-3.5" />}
@@ -461,8 +479,8 @@ export const AnalyzePage: React.FC = () => {
                         {isListening
                           ? 'Listening...'
                           : sttSupported
-                            ? 'Dictate via Browser Speech'
-                            : 'Browser Speech Input Unsupported'}
+                            ? 'Dictate Speech'
+                            : 'Speech Input Unsupported'}
                       </span>
                     </button>
                   </div>
@@ -473,14 +491,14 @@ export const AnalyzePage: React.FC = () => {
                     value={audioTranscript}
                     onChange={(e) => setAudioTranscript(e.target.value)}
                     placeholder="Enter or dictate what was spoken in the audio recording..."
-                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-slate-950/60 p-3 text-sm focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-xl surface-card p-3 text-base sm:text-sm focus:border-emerald-500 focus:outline-none"
                   />
 
                   <button
                     type="button"
                     onClick={handleAnalyzeAudio}
                     disabled={loading}
-                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 min-h-[46px] text-sm font-bold text-white hover:bg-emerald-500 disabled:opacity-50 cursor-pointer w-full sm:w-auto"
                   >
                     {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                     <span>Inspect Audio & Analyze Transcript</span>
@@ -488,7 +506,7 @@ export const AnalyzePage: React.FC = () => {
                 </div>
 
                 {audioMeta && !audioMeta.transcription_available && (
-                  <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+                  <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-500">
                     <strong>Audio Inspected ({audioMeta.audio_format}</strong>
                     {audioMeta.duration_seconds ? `, ${audioMeta.duration_seconds}s` : ''}
                     <strong>):</strong> {audioMeta.message}
@@ -500,7 +518,7 @@ export const AnalyzePage: React.FC = () => {
         )}
 
         {errorMsg && (
-          <div className="flex items-start gap-2 rounded-xl border border-red-500/40 bg-red-500/10 p-3.5 text-sm text-red-300">
+          <div className="flex items-start gap-2 rounded-xl border border-red-500/40 bg-red-500/10 p-3.5 text-sm text-red-500">
             <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
           </div>
@@ -512,4 +530,3 @@ export const AnalyzePage: React.FC = () => {
     </div>
   );
 };
-
